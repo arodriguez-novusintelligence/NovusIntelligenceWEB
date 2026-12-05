@@ -23,6 +23,12 @@ export default {
         "navy-deep": "hsl(var(--navy-deep) / <alpha-value>)",
         "navy-surface": "hsl(var(--navy-surface) / <alpha-value>)",
         "navy-elevated": "hsl(var(--navy-elevated) / <alpha-value>)",
+        // Barra superior clara (menú blanco)
+        "header-surface": "#ffffff",
+        "header-foreground": "hsl(var(--navy-deep) / <alpha-value>)",
+        "header-muted": "#47506a",
+        "header-muted-hover": "hsl(var(--navy-deep) / <alpha-value>)",
+        "header-muted-bg": "#e8edf3",
       },
       fontFamily: {
         display: ["Space Grotesk", "system-ui", "sans-serif"],
