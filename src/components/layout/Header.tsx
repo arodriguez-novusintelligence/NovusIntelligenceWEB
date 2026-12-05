@@ -21,10 +21,12 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-header-surface shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center" aria-label="Inicio Novus" onClick={() => setMobileOpen(false)}>
-          <NovusLogo size={36} />
+          <span className="rounded-lg bg-navy-deep p-1.5">
+            <NovusLogo size={36} />
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
@@ -37,7 +39,9 @@ export function Header() {
               className={({ isActive }) =>
                 cn(
                   "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  isActive
+                    ? "text-header-foreground"
+                    : "text-header-muted hover:text-header-muted-hover",
                 )
               }
             >
@@ -61,7 +65,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-header-foreground md:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={mobileOpen}
@@ -72,7 +76,7 @@ export function Header() {
 
       {mobileOpen && (
         <nav
-          className="border-t border-border/60 bg-background/95 md:hidden"
+          className="border-t border-border/60 bg-header-surface md:hidden"
           aria-label="Menú móvil"
         >
           <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
@@ -86,8 +90,8 @@ export function Header() {
                     cn(
                       "block rounded-md px-3 py-2 text-sm font-medium",
                       isActive
-                        ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "bg-header-muted-bg text-header-foreground"
+                        : "text-header-muted hover:bg-header-muted-bg hover:text-header-muted-hover",
                     )
                   }
                 >

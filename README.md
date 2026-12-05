@@ -1,6 +1,6 @@
-﻿# NovusIntelligenceWEB
+# NovusIntelligenceWEB
 
-Repositorio productivo del piloto **novus-intelligence** (NADF).
+Sitio web corporativo de **Novus Intelligence Solutions**. Este repo es la fuente de verdad del frontend: los cambios se hacen aquí y se publican por pipeline.
 
 Frontend **React + TypeScript + Tailwind + Vite + React Router**.
 
@@ -42,6 +42,22 @@ Copia `.env.example` a `.env.local` y configura:
 | `/data-treatment` | Tratamiento datos |
 | `/terms` | Términos |
 
-## NADF
+## Despliegue (CI/CD)
 
-Implementado por **frontend-integration-agent** según plan aprobado. Sin copia de código Lovable.
+Workflow: `.github/workflows/deploy-dev.yml`
+
+| Evento | Qué hace |
+|--------|----------|
+| Pull request a `main` | `lint` + `build` (no despliega) |
+| Push / merge a `main` | `lint` + `build` → sync a S3 → invalidación CloudFront → smoke test |
+| Manual (`workflow_dispatch`) | Igual que push a `main` |
+
+Infraestructura DEV (AWS `sa-east-1`):
+
+- S3: `novus-intelligence-web-dev-519010577666`
+- CloudFront: `E8IN00J3MFCNO` → https://d1bfu6klutpp8m.cloudfront.net
+- API: ver repo `NovusIntelligenceBack`
+
+Configuración en GitHub (environment `dev`): secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`; variables `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL` (opcional).
+
+> Historia: el sitio nació de un diseño en Lovable (repo `NovusIntelligenceLandingPage`, ex `novus-nexus`) traducido por el pipeline NADF. Desde 2026-12 ese flujo está desconectado; ya no se sincroniza nada desde Lovable.
