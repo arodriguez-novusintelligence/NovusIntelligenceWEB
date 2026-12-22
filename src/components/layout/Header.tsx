@@ -1,24 +1,13 @@
 import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
 import { NovusLogo } from "@/components/marketing/NovusLogo";
 import { buttonVariants } from "@/components/ui/buttonVariants";
-import { NOVUS_DEMO_EVENT } from "@/components/sections/NovusDevFrameworkDemo";
 import { cn } from "@/utils/cn";
-
-function dispatchDemoEvent() {
-  window.dispatchEvent(new CustomEvent(NOVUS_DEMO_EVENT));
-}
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { pathname } = useLocation();
-
-  const handleHomeClick = () => {
-    if (pathname === "/") dispatchDemoEvent();
-    setMobileOpen(false);
-  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-header-surface shadow-sm backdrop-blur-xl">
@@ -35,7 +24,6 @@ export function Header() {
               key={item.to}
               to={item.to}
               end={item.to === "/"}
-              onClick={item.to === "/" ? handleHomeClick : undefined}
               className={({ isActive }) =>
                 cn(
                   "rounded-md px-3 py-2 text-sm font-medium transition-colors",
@@ -85,7 +73,7 @@ export function Header() {
                 <NavLink
                   to={item.to}
                   end={item.to === "/"}
-                  onClick={item.to === "/" ? handleHomeClick : () => setMobileOpen(false)}
+                  onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     cn(
                       "block rounded-md px-3 py-2 text-sm font-medium",
