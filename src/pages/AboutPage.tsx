@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
 import { site } from "@/content/site";
 import { CTA } from "@/components/sections/CTA";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 
 const VALUES = [
   {
@@ -95,13 +95,11 @@ export function AboutPage() {
           ))}
         </div>
         <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 px-4">
-          <Link to="/solutions">
-            <Button className="shadow-glow hover:opacity-95">Ver soluciones</Button>
+          <Link to="/solutions" className={buttonVariants({ className: "shadow-glow hover:opacity-95" })}>
+            Ver soluciones
           </Link>
-          <Link to="/contact">
-            <Button variant="outline" className="border-border bg-card/30 hover:bg-card/60">
-              Hablemos
-            </Button>
+          <Link to="/contact" className={buttonVariants({ variant: "outline", className: "border-border bg-card/30 hover:bg-card/60" })}>
+            Hablemos
           </Link>
         </div>
       </section>

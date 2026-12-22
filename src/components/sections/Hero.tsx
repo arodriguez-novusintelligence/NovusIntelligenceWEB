@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import {
   NovusDevFrameworkDemo,
   NOVUS_DEMO_EVENT,
@@ -39,11 +40,9 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact">
-              <Button size="lg">
-                Agenda una demo
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+            <Link to="/contact" className={buttonVariants({ size: "lg" })}>
+              Agenda una demo
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <Button
               size="lg"
