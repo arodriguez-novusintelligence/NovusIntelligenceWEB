@@ -5,7 +5,7 @@ const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 /**
  * Submits contact form to production API.
- * No demo fallback — R-001 mitigation per NADF plan.
+ * Sin respaldo de demostración: el formulario solo confirma con respuesta real de la API.
  */
 export async function submitContact(payload: ContactRequest): Promise<ContactResponse> {
   if (DEMO_MODE) {

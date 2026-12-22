@@ -1,22 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { buttonVariants } from "@/components/ui/buttonVariants";
-import {
-  NovusDevFrameworkDemo,
-  NOVUS_DEMO_EVENT,
-} from "@/components/sections/NovusDevFrameworkDemo";
 
 export function Hero() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setOpen(true);
-    window.addEventListener(NOVUS_DEMO_EVENT, handler);
-    return () => window.removeEventListener(NOVUS_DEMO_EVENT, handler);
-  }, []);
-
   return (
     <section className="relative overflow-hidden bg-gradient-hero">
       <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
@@ -44,15 +30,17 @@ export function Hero() {
               Agenda una demo
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-border bg-card/30 text-foreground hover:bg-card/60"
-              onClick={() => setOpen(true)}
+            <Link
+              to="/experience"
+              className={buttonVariants({
+                size: "lg",
+                variant: "outline",
+                className: "border-border bg-card/30 text-foreground hover:bg-card/60",
+              })}
             >
-              <Play className="h-4 w-4" />
-              Ver simulación
-            </Button>
+              <Play className="h-4 w-4" aria-hidden />
+              Probar una demo
+            </Link>
           </div>
 
           <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-border/60 pt-6 text-sm">
@@ -78,12 +66,7 @@ export function Hero() {
         </div>
 
         <div className="relative flex items-center justify-center">
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Ver simulación NovusAIDevelopmentFramework"
-            className="group relative aspect-square w-full max-w-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
+          <div className="group relative aspect-square w-full max-w-md">
             <div className="absolute inset-0 animate-novus-pulse rounded-full bg-gradient-brand opacity-30 blur-3xl" />
             <div className="relative flex h-full w-full items-center justify-center rounded-3xl border border-border/60 bg-gradient-card p-8 shadow-elevated transition-transform duration-300 group-hover:scale-[1.02]">
               <img
@@ -92,11 +75,9 @@ export function Hero() {
                 className="animate-novus-float w-3/4 max-w-xs rounded-2xl"
               />
             </div>
-          </button>
+          </div>
         </div>
       </div>
-
-      <NovusDevFrameworkDemo open={open} onOpenChange={setOpen} />
     </section>
   );
 }

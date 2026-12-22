@@ -71,4 +71,4 @@ Infraestructura DEV (AWS `sa-east-1`) → **https://dev.novusintelligencesolutio
 
 Configuración en GitHub (environment `dev`): secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`; variables `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL`.
 
-> Historia: el sitio nació de un diseño en Lovable (repo `NovusIntelligenceLandingPage`, ex `novus-nexus`) traducido por el pipeline NADF. Desde 2026-12 ese flujo está desconectado; ya no se sincroniza nada desde Lovable.
+> Historia: el sitio nació de un diseño en Lovable (repo `NovusIntelligenceLandingPage`, ex `novus-nexus`) traducido por un pipeline propio ya retirado. Desde 2026-12 ese flujo está desconectado; ya no se sincroniza nada desde Lovable.
