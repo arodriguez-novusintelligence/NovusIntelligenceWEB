@@ -54,19 +54,21 @@ Workflow: `.github/workflows/deploy-dev.yml`
 
 Para publicar en producción: en la ejecución del workflow en GitHub Actions, pulsa *Review deployments* → `prod` → *Approve and deploy*. Si no se aprueba, PROD sigue con la versión anterior.
 
+Cada distribución redirige (301) cualquier otro host, incluido su dominio `*.cloudfront.net`, a su dominio propio.
+
 Infraestructura PROD (AWS `us-west-1`, como DoEvents PROD) → **https://novusintelligencesolutions.com**:
 
 - S3 privado y versionado: `novus-intelligence-web-prod-519010577666` (solo lo lee CloudFront, por OAC)
-- CloudFront: `EHYQG1MWGCQ0Q`, función `novus-web-prod-viewer` (`www` → dominio raíz y enrutado SPA)
+- CloudFront: `EHYQG1MWGCQ0Q`, función `novus-web-prod-viewer` (host canónico: `www` → dominio raíz; y enrutado SPA)
 - Certificado ACM (us-east-1) para el dominio raíz y `www`; DNS en Route 53
 - Despliegue por OIDC con el rol `novus-gha-web-prod` (sin claves). Environment `prod` en GitHub: aprobación obligatoria y solo rama `main`; variables `AWS_ROLE_ARN`, `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL`
 
-Infraestructura DEV (AWS `sa-east-1`):
+Infraestructura DEV (AWS `sa-east-1`) → **https://dev.novusintelligencesolutions.com**:
 
-- S3: `novus-intelligence-web-dev-519010577666`
-- CloudFront: `E8IN00J3MFCNO` → https://d1bfu6klutpp8m.cloudfront.net
+- S3 privado: `novus-intelligence-web-dev-519010577666` (solo lo lee CloudFront, por OAC)
+- CloudFront: `E8IN00J3MFCNO`, función `novus-web-dev-viewer` (host canónico y enrutado SPA). Envía `X-Robots-Tag: noindex` para que los buscadores no indexen DEV
 - API: ver repo `NovusIntelligenceBack`
 
-Configuración en GitHub (environment `dev`): secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`; variables `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL` (opcional).
+Configuración en GitHub (environment `dev`): secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`; variables `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL`.
 
 > Historia: el sitio nació de un diseño en Lovable (repo `NovusIntelligenceLandingPage`, ex `novus-nexus`) traducido por el pipeline NADF. Desde 2026-12 ese flujo está desconectado; ya no se sincroniza nada desde Lovable.
