@@ -57,7 +57,7 @@ export default function D09({ onComplete }: DemoProps) {
     >
       {[t.regions, t.areas].map((group, i) => (
         <label className="block" key={group[0]}>
-          {group[0]}
+          {t.filters[i]}
           <select
             className={option + " mt-2 w-full bg-background"}
             value={i ? area : region}

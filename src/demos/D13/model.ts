@@ -14,7 +14,9 @@ export function classify(input: string, remaining: number) {
         ...meta,
         json: {
           status: 200,
-          category: /\bfactura\b/i.test(text) ? "facturacion" : "general",
+          category: /\bfactura(s|ci[óo]n)?\b/i.test(text)
+            ? "facturacion"
+            : "general",
         },
       };
   } catch {

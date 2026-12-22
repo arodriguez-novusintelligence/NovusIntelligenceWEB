@@ -24,7 +24,7 @@ export default function D10({ onComplete }: DemoProps) {
         </ol>
       }
     >
-      <p className="rounded-xl bg-muted p-4 font-semibold" role="status">
+      <p className="rounded-xl bg-muted p-4 font-semibold">
         {t.events[latest]}
       </p>
       <div className="flex flex-wrap gap-2">

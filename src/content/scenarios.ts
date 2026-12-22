@@ -7,7 +7,7 @@ export const reception = {
   busy: "Ocupado",
   book: "Reservar turno ficticio",
   taken: "Ese horario ya está ocupado. Prueba otro turno.",
-  select: "Selecciona un horario disponible.",
+  select: "Turno disponible. Confirma la reserva para continuar.",
   reserved: "Reserva simulada para las",
   human: "Solicitar atención humana",
   queued:
@@ -80,6 +80,7 @@ export const processText = {
 export const opportunities = {
   title: "Buscar convocatorias",
   result: "Convocatorias ficticias",
+  filters: ["Región", "Sector"],
   regions: ["Todas las regiones", "Antioquia", "Bogotá", "Caldas"],
   areas: ["Todos los sectores", "Comercio", "Tecnología"],
   items: [
@@ -149,7 +150,7 @@ export const apiText = {
   title: "POST /clasificar · Sandbox local",
   result: "Respuesta JSON",
   label: "Entrada sintética editable",
-  hint: "Usa un objeto JSON con el campo texto. La regla busca la palabra factura. No introduzcas datos reales.",
+  hint: "Usa un objeto JSON con el campo texto. La regla busca factura, facturas o facturación. No introduzcas datos reales.",
   sample: '{"texto":"Revisar factura de ejemplo"}',
   broken: "Probar JSON inválido",
   restore: "Restaurar ejemplo",
