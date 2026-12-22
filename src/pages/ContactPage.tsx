@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
+import { advisor, summary } from "@/content/advisor";
+import { campaign, track } from "@/services/attribution";
 import { site } from "@/content/site";
 import { DIVISIONS, productsByDivision, resolveProductId } from "@/content/portfolio";
 import { submitContact } from "@/services/contact";
@@ -32,6 +34,10 @@ export function ContactPage() {
   // Acepta IDs actuales y slugs históricos; un valor desconocido no preselecciona nada.
   const interestParam = resolveProductId(searchParams.get("interest") ?? "") ?? "";
 
+  const { state } = useLocation();
+  const source = campaign(searchParams.toString()).toString();
+  const [share, setShare] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -40,7 +46,7 @@ export function ContactPage() {
     company: "",
     email: "",
     phone: "",
-    message: "",
+    message: summary(state?.advisor),
     solutionInterest: interestParam,
   });
 
@@ -66,6 +72,11 @@ export function ContactPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting) return;
+    if (!accepted) {
+      toast.error(advisor.required);
+      return;
+    }
     const validation = validate();
     if (Object.keys(validation).length > 0) {
       setErrors(validation);
@@ -80,12 +91,15 @@ export function ContactPage() {
         company: form.company.trim() || undefined,
         email: form.email.trim(),
         phone: form.phone.trim() || undefined,
-        message: form.message.trim(),
+        message: form.message.trim() + (share && source ? "\n" + advisor.campaign + " · " + source : ""),
         solutionInterest: form.solutionInterest || undefined,
       });
 
-      if (res.ok) {
-        toast.success(res.message ?? "Gracias, te contactaremos muy pronto.");
+      if (res.ok === true) {
+        track("lead_confirmed", form.solutionInterest);
+        setShare(false);
+        setAccepted(false);
+        toast.success(advisor.success);
         setDone(true);
         setErrors({});
         setForm({
@@ -97,7 +111,7 @@ export function ContactPage() {
           solutionInterest: "",
         });
       } else {
-        toast.error(res.message ?? "No pudimos enviar tu mensaje.");
+        toast.error(advisor.error);
       }
     } finally {
       setSubmitting(false);
@@ -174,7 +188,7 @@ export function ContactPage() {
                 <CheckCircle2 className="h-14 w-14 text-primary" />
                 <h2 className="mt-4 font-display text-2xl font-bold text-foreground">¡Gracias!</h2>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                  Tu mensaje fue recibido. Andrés y el equipo te responderán muy pronto.
+                  {advisor.success}
                 </p>
                 <Button className="mt-6 shadow-glow hover:opacity-95" onClick={() => setDone(false)}>
                   Enviar otro
@@ -296,8 +310,23 @@ export function ContactPage() {
                     )}
                   </div>
                 </div>
-                <p className="mt-4 text-xs text-muted-foreground">
-                  Al enviar aceptas nuestra{" "}
+                <div className="mt-4 text-xs text-muted-foreground">
+                  {source && (
+                    <label className="mb-3 flex items-start gap-2 text-sm text-foreground">
+                      <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
+                      <span className="break-all">{advisor.share} · {source}</span>
+                    </label>
+                  )}
+                  <label className="mb-2 flex items-start gap-2 text-sm text-foreground">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={accepted}
+                      onChange={(e) => setAccepted(e.target.checked)}
+                    />
+                    {advisor.consent}
+                  </label>
+                  Consulta nuestra{" "}
                   <Link to="/privacy" className="underline hover:text-foreground">
                     política de privacidad
                   </Link>{" "}
@@ -306,11 +335,11 @@ export function ContactPage() {
                     tratamiento de datos
                   </Link>
                   .
-                </p>
+                </div>
                 <Button
                   type="submit"
                   className="mt-6 w-full shadow-glow hover:opacity-95"
-                  disabled={submitting}
+                  disabled={submitting || !accepted}
                 >
                   {submitting ? (
                     <>
