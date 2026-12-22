@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { DIVISIONS, products, productsByDivision } from "@/content/portfolio";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 
 export function SolutionsGrid() {
   return (
@@ -66,11 +66,9 @@ export function SolutionsGrid() {
         </div>
 
         <div className="mt-10 text-center">
-          <Link to="/solutions">
-            <Button size="lg" variant="outline">
-              Ver el catálogo completo
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
+          <Link to="/solutions" className={buttonVariants({ size: "lg", variant: "outline" })}>
+            Ver el catálogo completo
+            <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </div>
