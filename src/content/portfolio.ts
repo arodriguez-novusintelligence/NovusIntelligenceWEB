@@ -1,6 +1,6 @@
 import type { Demo, DemoId, Division, ProductBase, ProductId } from "../types/portfolio";
 
-function product<Id extends string>(id: Id, division: Division, demoId: DemoId, name: string) {
+function product<Id extends ProductId>(id: Id, division: Division, demoId: DemoId, name: string) {
   return { id, slug: id, division, demoId, name, status: "conceptual" } satisfies ProductBase;
 }
 
@@ -22,7 +22,7 @@ export const productMap = {
   "api-intelligence": product("api-intelligence", "Technology", "D13", "NOVUS API Intelligence"),
   "observability": product("observability", "Technology", "D10", "NOVUS Observability"),
   "ai-sales-center": product("ai-sales-center", "Technology", "D11", "NOVUS AI Sales Center"),
-};
+} satisfies Record<ProductId, ProductBase>;
 
 export const products = Object.values(productMap);
 

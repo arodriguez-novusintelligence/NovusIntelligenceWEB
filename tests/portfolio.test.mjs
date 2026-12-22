@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { PRODUCT_IDS } from "../src/types/portfolio.ts";
 import {
   demoMap, demoPath, legacySlugMap, productMap, products, resolveProductId,
 } from "../src/content/portfolio.ts";
+
+test("los identificadores estables coinciden con el catálogo", () => {
+  assert.equal(PRODUCT_IDS.length, 17);
+  assert.deepEqual(new Set(PRODUCT_IDS), new Set(Object.keys(productMap)));
+});
 
 test("17 productos únicos distribuidos en las cuatro divisiones", () => {
   assert.equal(products.length, 17);

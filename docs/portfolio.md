@@ -11,6 +11,12 @@ P0 define datos y tipos. La web sigue mostrando las seis fichas de `solutions.ts
 - Cada `src/demos/Dxx/index.tsx` exporta por defecto un componente con DemoProps. El centro carga los módulos con `import.meta.glob`, muestra las experiencias pendientes sin acción de inicio, mantiene el aviso de simulación y reinicia por key al cambiar de escenario, origen o intento. Emitir onComplete una vez por intento al alcanzar el resultado. Datos ficticios, estado local determinista, sin red, persistencia, pagos ni reservas reales. D01 y D02 son de Codex, D07 de Claude. P4 y P5 completan los demás escenarios.
 - En P6 ContactPage pasa a Codex. Conservar el contrato ContactRequest de `src/types/index.ts` y POST /api/v1/contact de `src/services/contact.ts`. Exigir consentimiento y respuesta positiva para confirmar el envío. No hay agenda verificada. Mantener VITE_DEMO_MODE=false en producción. Conservar UTMs sin enviar datos de contacto ni conversaciones a analítica.
 
+## Carga de datos en P1
+
+Cambiar la comprobación del mapa a `satisfies Record<ProductId, Product>` al completar las fichas. Usar `audience` para los filtros de segmento. Las pruebas importan los archivos TypeScript directamente con Node. Usar `import type` para tipos, rutas relativas con extensión para módulos locales en tiempo de ejecución y paquetes resolubles por Node. Evitar el alias `@/`, los enums y los namespaces con código ejecutable.
+
 ## Verificación
+
+Las pruebas de contrato son manuales. La CI comprueba lint y build. Revisar la automatización en P7 sin modificar el pipeline de despliegue.
 
 Con Node 22.6 o posterior ejecutar `node --experimental-strip-types --test tests/portfolio.test.mjs`, `npm run lint` y `npm run build`. En P7 comprobar los 13 módulos, casos de error y reinicio, navegación y atribución, SEO y sitemap, teclado, móvil y escritorio. Los tests del contrato no validan la interfaz.

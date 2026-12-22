@@ -1,14 +1,32 @@
 import type { LucideIcon } from "lucide-react";
 import type { PageMeta } from "./index";
-import type { productMap } from "../content/portfolio";
 
 export type Division = "Business" | "Commerce" | "Creators" | "Technology";
 export type DemoId = `D0${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}` | `D1${0 | 1 | 2 | 3}`;
-export type ProductId = keyof typeof productMap;
+export const PRODUCT_IDS = [
+  "invoice-ai",
+  "voice-ai",
+  "business-intelligence",
+  "knowledge-ai",
+  "process-optimizer",
+  "opportunity-ai",
+  "whatsapp-ai",
+  "smart-store",
+  "sales-agent-ai",
+  "customer-care-ai",
+  "creator-assistant",
+  "creative-studio",
+  "influencer-manager",
+  "digital-avatar",
+  "api-intelligence",
+  "observability",
+  "ai-sales-center",
+] as const;
+export type ProductId = typeof PRODUCT_IDS[number];
 export type ProductStatus = "conceptual" | "pilot" | "verified";
 
 export interface ProductBase {
-  id: string;
+  id: ProductId;
   slug: string;
   division: Division;
   demoId: DemoId;
@@ -17,7 +35,6 @@ export interface ProductBase {
 }
 
 export interface Product extends ProductBase {
-  id: ProductId;
   short: string;
   description: string;
   icon: LucideIcon;
