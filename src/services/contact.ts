@@ -33,6 +33,9 @@ export async function submitContact(payload: ContactRequest): Promise<ContactRes
 
     const data = (await res.json()) as ContactResponse;
 
+    if (!data || typeof data.ok !== "boolean") {
+      return { ok: false };
+    }
     if (!res.ok) {
       return {
         ok: false,
