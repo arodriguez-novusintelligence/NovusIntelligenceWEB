@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { services } from "@/content/services";
-import { solutions } from "@/content/solutions";
+import { DIVISIONS } from "@/content/portfolio";
 import { NovusLogo } from "@/components/marketing/NovusLogo";
 
 export function Footer() {
@@ -74,16 +74,21 @@ export function Footer() {
               Soluciones
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
-              {solutions.map((s) => (
-                <li key={s.slug}>
+              {DIVISIONS.map((d) => (
+                <li key={d.id}>
                   <Link
-                    to={`/solutions/${s.slug}`}
+                    to={`/solutions?division=${d.id}`}
                     className="text-muted-foreground hover:text-foreground"
                   >
-                    {s.name}
+                    {d.name} · {d.tagline}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/solutions" className="text-muted-foreground hover:text-foreground">
+                  Catálogo completo
+                </Link>
+              </li>
             </ul>
           </div>
 

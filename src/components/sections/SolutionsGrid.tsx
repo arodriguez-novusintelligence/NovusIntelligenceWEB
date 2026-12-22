@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import { solutions } from "@/content/solutions";
+import { ArrowRight } from "lucide-react";
+import { DIVISIONS, products, productsByDivision } from "@/content/portfolio";
+import { Button } from "@/components/ui/Button";
 
 export function SolutionsGrid() {
   return (
@@ -12,43 +13,65 @@ export function SolutionsGrid() {
               Nuestras soluciones
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
-              Inteligencia aplicada para{" "}
-              <span className="text-gradient-brand">empresas en evolución</span>
+              Cuatro divisiones para{" "}
+              <span className="text-gradient-brand">cada parte de tu negocio</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Seis líneas de producto diseñadas para resolver problemas reales del negocio — desde
-            agentes autónomos hasta plataformas de analítica.
+            {products.length} soluciones de IA para operar, vender, crear contenido e integrar tecnología, cada una
+            con su demostración.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {solutions.map((solution) => {
-            const Icon = solution.icon;
+        <div className="grid gap-4 md:grid-cols-2">
+          {DIVISIONS.map((division) => {
+            const Icon = division.icon;
+            const items = productsByDivision(division.id);
             return (
-              <Link
-                key={solution.slug}
-                to={`/solutions/${solution.slug}`}
-                className="group relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-card p-6 shadow-card transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
+              <div
+                key={division.id}
+                className="flex flex-col rounded-2xl border border-border/60 bg-gradient-card p-6 shadow-card"
               >
-                <div className="absolute right-4 top-4 text-muted-foreground opacity-0 transition group-hover:opacity-100">
-                  <ArrowUpRight className="h-5 w-5" />
+                <div className="flex items-center gap-4">
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground">
+                    <Icon className="h-6 w-6" aria-hidden />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-foreground">{division.name}</h3>
+                    <p className="text-xs uppercase tracking-widest text-muted-foreground">{division.tagline}</p>
+                  </div>
                 </div>
-                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  {solution.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {solution.short}
-                </p>
-                <span className="mt-5 inline-flex items-center text-xs font-semibold uppercase tracking-widest text-primary">
-                  Explorar →
-                </span>
-              </Link>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{division.description}</p>
+                <ul className="mt-4 flex flex-1 flex-wrap content-start gap-2">
+                  {items.map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        to={`/solutions/${p.slug}`}
+                        className="inline-block rounded-full border border-border/60 px-3 py-1 text-xs text-foreground transition hover:border-primary/60 hover:text-primary"
+                      >
+                        {p.name.replace(/^NOVUS /, "")}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to={`/solutions?division=${division.id}`}
+                  className="mt-5 inline-flex items-center text-xs font-semibold uppercase tracking-widest text-primary"
+                >
+                  Ver {items.length} soluciones →
+                </Link>
+              </div>
             );
           })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link to="/solutions">
+            <Button size="lg" variant="outline">
+              Ver el catálogo completo
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

@@ -45,7 +45,7 @@ export const meta = {
 
 export const impactStats = [
   { value: "3+", label: "Cloud partners" },
-  { value: "6", label: "Soluciones IA" },
+  { value: "17", label: "Soluciones IA" },
   { value: "24/7", label: "Agentes autónomos" },
   { value: "Bogotá", label: "HQ Colombia" },
 ] as const;
