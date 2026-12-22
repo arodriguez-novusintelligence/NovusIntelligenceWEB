@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
 import { site } from "@/content/site";
-import { solutions } from "@/content/solutions";
+import { DIVISIONS, productsByDivision, resolveProductId } from "@/content/portfolio";
 import { submitContact } from "@/services/contact";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -29,7 +29,8 @@ interface FieldErrors {
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
-  const interestParam = searchParams.get("interest") ?? "";
+  // Acepta IDs actuales y slugs históricos; un valor desconocido no preselecciona nada.
+  const interestParam = resolveProductId(searchParams.get("interest") ?? "") ?? "";
 
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -262,10 +263,14 @@ export function ContactPage() {
                       className="bg-navy-surface/50"
                     >
                       <option value="">Selecciona una solución (opcional)</option>
-                      {solutions.map((s) => (
-                        <option key={s.slug} value={s.slug}>
-                          {s.name}
-                        </option>
+                      {DIVISIONS.map((d) => (
+                        <optgroup key={d.id} label={d.name}>
+                          {productsByDivision(d.id).map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </optgroup>
                       ))}
                     </Select>
                   </div>

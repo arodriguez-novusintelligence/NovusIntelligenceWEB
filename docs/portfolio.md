@@ -1,6 +1,6 @@
 # Contrato de catálogo y demos · #15
 
-P0 define datos y tipos. La web sigue mostrando las seis fichas de `solutions.ts` hasta P1. Las 13 entradas de `demoMap` describen escenarios previstos. Solo se puede lanzar una demo si existe su módulo. Ningún producto tiene disponibilidad verificada.
+P0 define datos y tipos. Desde P1 la web muestra las 17 fichas de `src/content/portfolio.ts`; `solutions.ts` se eliminó. Las 13 entradas de `demoMap` describen escenarios previstos. Solo se puede lanzar una demo si existe su módulo. Ningún producto tiene disponibilidad verificada.
 
 ## Integración
 
@@ -20,3 +20,11 @@ Cambiar la comprobación del mapa a `satisfies Record<ProductId, Product>` al co
 Las pruebas de contrato son manuales. La CI comprueba lint y build. Revisar la automatización en P7 sin modificar el pipeline de despliegue.
 
 Con Node 22.6 o posterior ejecutar `node --experimental-strip-types --test tests/portfolio.test.mjs`, `npm run lint` y `npm run build`. En P7 comprobar los 13 módulos, casos de error y reinicio, navegación y atribución, SEO y sitemap, teclado, móvil y escritorio. Los tests del contrato no validan la interfaz.
+
+## Estado tras P1
+
+- `/solutions` filtra por división (`?division=`) y segmento (`?segment=`, valores de `SEGMENTS`) y conserva el resto de la consulta, incluidos los UTM.
+- Las fichas siguen el orden problema → solución → características → casos de uso → beneficios → integraciones posibles → demo → CTA. El estado se muestra con `statusLabel`.
+- Los slugs históricos redirigen con reemplazo: `ai-agents` al catálogo (donde sigue MultiAgentDemo) y el resto a su ficha canónica.
+- Mientras no exista `/experience`, el bloque de demo de cada ficha no enlaza a esa ruta: ofrece una demostración guiada por contacto. P3 debe sustituirlo por `demoPath(product.id)`.
+- `ContactPage` resuelve `?interest=` con `resolveProductId` y agrupa el selector por división.

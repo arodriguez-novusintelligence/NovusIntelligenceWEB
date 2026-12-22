@@ -1,27 +1,29 @@
-import { lazy, Suspense } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { ArrowRight, CheckCircle2, FlaskConical } from "lucide-react";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
-import { getRelatedSolutions, getSolution } from "@/content/solutions";
+import { DIVISIONS, demoMap, productMap, products, resolveProductId, statusLabel } from "@/content/portfolio";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CTA } from "@/components/sections/CTA";
 
-const MultiAgentDemo = lazy(() =>
-  import("@/components/sections/MultiAgentDemo").then((m) => ({ default: m.MultiAgentDemo })),
-);
-
 export function SolutionDetailPage() {
   const { slug = "" } = useParams<{ slug: string }>();
-  const solution = getSolution(slug);
+  const { search } = useLocation();
+  const productId = resolveProductId(slug);
 
-  if (!solution) {
+  // Slugs históricos: redirigir al canónico (o al catálogo) conservando la consulta.
+  if (productId === null) return <Navigate to={`/solutions${search}`} replace />;
+  if (productId && productMap[productId].slug !== slug) {
+    return <Navigate to={`/solutions/${productMap[productId].slug}${search}`} replace />;
+  }
+
+  if (!productId) {
     return (
       <>
         <PageMetaTags title="Solución no encontrada — Novus" description="La solución solicitada no existe." />
         <section className="py-32 text-center">
           <h1 className="font-display text-4xl font-bold">Solución no encontrada</h1>
-          <p className="mt-4 text-muted-foreground">El slug &quot;{slug}&quot; no corresponde a ningún producto.</p>
+          <p className="mt-4 text-muted-foreground">El enlace &quot;{slug}&quot; no corresponde a ninguna solución.</p>
           <Link to="/solutions" className="mt-8 inline-block">
             <Button>Volver al catálogo</Button>
           </Link>
@@ -30,94 +32,178 @@ export function SolutionDetailPage() {
     );
   }
 
-  const Icon = solution.icon;
-  const related = getRelatedSolutions(slug);
-  const showDemo = slug === "ai-agents";
+  const product = productMap[productId];
+  const division = DIVISIONS.find((d) => d.id === product.division);
+  const demo = demoMap[product.demoId];
+  const Icon = product.icon;
+  const related = products.filter((p) => p.division === product.division && p.id !== product.id).slice(0, 3);
+  const contactHref = `/contact?interest=${product.id}`;
 
   return (
     <>
-      <PageMetaTags title={`${solution.name} — Novus Intelligence Solutions`} description={solution.description} />
+      <PageMetaTags title={product.seo.title} description={product.seo.description} />
 
       <section className="bg-gradient-hero py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-start gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/10">
-              <Icon className="h-8 w-8 text-secondary" />
+          <nav aria-label="Ruta de navegación" className="text-sm text-muted-foreground">
+            <Link to="/solutions" className="hover:text-foreground">Soluciones</Link>
+            <span aria-hidden> / </span>
+            <Link to={`/solutions?division=${product.division}`} className="hover:text-foreground">
+              {division?.name}
+            </Link>
+          </nav>
+          <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary/10">
+              <Icon className="h-8 w-8 text-secondary" aria-hidden />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Solución</p>
-              <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">{solution.name}</h1>
-              <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{solution.short}</p>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <span className="rounded-full bg-primary/15 px-3 py-1 font-semibold text-primary">
+                  {division?.name} · {division?.tagline}
+                </span>
+                <span className="rounded-full border border-border/60 px-3 py-1 text-muted-foreground">
+                  {statusLabel[product.status]}
+                </span>
+              </div>
+              <h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">{product.name}</h1>
+              <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{product.short}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#demo">
+                  <Button size="lg">
+                    {product.cta.demo}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                </a>
+                <Link to={contactHref}>
+                  <Button size="lg" variant="outline">
+                    {product.cta.contact}
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <h2 className="font-display text-2xl font-bold">El problema</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{product.problem}</p>
+            <h2 className="mt-10 font-display text-2xl font-bold">La solución</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{product.description}</p>
+            <h3 className="mt-10 font-display text-xl font-bold">Características</h3>
+            <ul className="mt-4 space-y-3">
+              {product.features.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-10">
             <div>
-              <h2 className="font-display text-2xl font-bold">Descripción</h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{solution.description}</p>
-              <h3 className="mt-8 font-display text-xl font-bold">Capacidades</h3>
+              <h2 className="font-display text-2xl font-bold">Casos de uso</h2>
               <ul className="mt-4 space-y-3">
-                {solution.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    {f}
+                {product.useCases.map((u) => (
+                  <li key={u} className="rounded-xl border border-border/60 bg-gradient-card px-4 py-3 text-sm">
+                    {u}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">Resultados esperados</h2>
-              <ul className="mt-4 space-y-3">
-                {solution.outcomes.map((o) => (
-                  <li key={o} className="rounded-xl border border-border/60 bg-gradient-card px-4 py-3 text-sm">
+              <h2 className="font-display text-2xl font-bold">Beneficios esperados</h2>
+              <ul className="mt-4 space-y-2">
+                {product.outcomes.map((o) => (
+                  <li key={o} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
                     {o}
                   </li>
                 ))}
               </ul>
-              <Link to={`/contact?interest=${slug}`} className="mt-8 inline-block">
-                <Button size="lg">
-                  Solicitar demo
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold">Integraciones posibles</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {product.integrations.map((i) => (
+                  <li key={i} className="rounded-full border border-border/60 px-3 py-1 text-sm">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Integraciones potenciales: se confirman en el diagnóstico de cada proyecto.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold">Pensado para</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {product.audience.map((a) => (
+                  <li key={a}>
+                    <Link
+                      to={`/solutions?segment=${encodeURIComponent(a)}`}
+                      className="inline-block rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary hover:bg-secondary/20"
+                    >
+                      {a}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {showDemo && (
-        <Suspense
-          fallback={
-            <div className="py-20 text-center text-muted-foreground">Cargando demo interactiva…</div>
-          }
-        >
-          <MultiAgentDemo />
-        </Suspense>
-      )}
-
-      <section className="border-t border-border/60 py-20">
+      <section id="demo" className="scroll-mt-24 border-t border-border/60 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold">También te puede interesar</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {related.map((rel) => {
-              const RelIcon = rel.icon;
-              return (
-                <Link key={rel.slug} to={`/solutions/${rel.slug}`}>
-                  <Card>
-                    <RelIcon className="h-6 w-6 text-primary" />
-                    <h3 className="mt-3 font-display font-bold">{rel.name}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{rel.short}</p>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
+          <Card className="hover:shadow-none">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  <FlaskConical className="h-4 w-4" aria-hidden />
+                  Demostración · Datos ficticios
+                </p>
+                <h2 className="mt-3 font-display text-2xl font-bold">{demo.title}</h2>
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{demo.summary}</p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  La demostración interactiva estará disponible pronto en el Experience Center. Mientras tanto, te la
+                  mostramos en una sesión guiada.
+                </p>
+              </div>
+              <Link to={contactHref} className="shrink-0">
+                <Button size="lg">
+                  Solicitar demostración guiada
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Button>
+              </Link>
+            </div>
+          </Card>
         </div>
       </section>
+
+      {related.length > 0 && (
+        <section className="border-t border-border/60 py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl font-bold">Más soluciones de {division?.name}</h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+              {related.map((rel) => {
+                const RelIcon = rel.icon;
+                return (
+                  <Link key={rel.id} to={`/solutions/${rel.slug}`} className="rounded-2xl">
+                    <Card className="h-full">
+                      <RelIcon className="h-6 w-6 text-primary" aria-hidden />
+                      <h3 className="mt-3 font-display font-bold">{rel.name}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{rel.short}</p>
+                    </Card>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <CTA />
     </>
