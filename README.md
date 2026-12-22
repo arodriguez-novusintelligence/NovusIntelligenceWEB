@@ -49,8 +49,17 @@ Workflow: `.github/workflows/deploy-dev.yml`
 | Evento | Qué hace |
 |--------|----------|
 | Pull request a `main` | `lint` + `build` (no despliega) |
-| Push / merge a `main` | `lint` + `build` → sync a S3 → invalidación CloudFront → smoke test |
+| Push / merge a `main` | `lint` + `build` → despliegue DEV → **espera aprobación** → despliegue PROD |
 | Manual (`workflow_dispatch`) | Igual que push a `main` |
+
+Para publicar en producción: en la ejecución del workflow en GitHub Actions, pulsa *Review deployments* → `prod` → *Approve and deploy*. Si no se aprueba, PROD sigue con la versión anterior.
+
+Infraestructura PROD (AWS `us-west-1`, como DoEvents PROD) → **https://novusintelligencesolutions.com**:
+
+- S3 privado y versionado: `novus-intelligence-web-prod-519010577666` (solo lo lee CloudFront, por OAC)
+- CloudFront: `EHYQG1MWGCQ0Q`, función `novus-web-prod-viewer` (`www` → dominio raíz y enrutado SPA)
+- Certificado ACM (us-east-1) para el dominio raíz y `www`; DNS en Route 53
+- Despliegue por OIDC con el rol `novus-gha-web-prod` (sin claves). Environment `prod` en GitHub: aprobación obligatoria y solo rama `main`; variables `AWS_ROLE_ARN`, `WEB_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_NOVUS_API_URL`, `WEB_PUBLIC_URL`
 
 Infraestructura DEV (AWS `sa-east-1`):
 

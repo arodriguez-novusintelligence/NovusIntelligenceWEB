@@ -1,9 +1,13 @@
 # CI/CD frontend — Vite build → S3 + CloudFront (AWS)
 #   Pull request → lint + build (sin desplegar)
-#   Push a main  → lint + build + sync S3 + invalidación CloudFront
-# Secrets (environment dev): AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-# Vars    (environment dev): WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL
-name: Deploy DEV
+#   Push a main  → lint + build + despliegue DEV → (aprobación manual) → despliegue PROD
+# DEV  (environment dev,  sa-east-1): secrets AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+#      vars WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL
+# PROD (environment prod, us-west-1): sin claves; rol OIDC en var AWS_ROLE_ARN
+#      vars WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL, WEB_PUBLIC_URL
+#      El environment prod exige aprobación y solo acepta la rama main.
+#      Dominio: novusintelligencesolutions.com (www redirige al dominio raíz).
+name: Deploy DEV + PROD
 
 on:
   pull_request:
@@ -14,7 +18,8 @@ on:
 
 concurrency:
   group: web-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Solo se cancelan builds de PR: nunca un despliegue a medias.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -73,6 +78,59 @@ jobs:
       - name: Smoke test
         run: |
           URL="${{ vars.WEB_PUBLIC_URL || 'https://d1bfu6klutpp8m.cloudfront.net' }}"
+          for p in / /services /contact; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p")
+            echo "$p → $code"; test "$code" = 200
+          done
+
+  deploy-prod:
+    needs: deploy
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: prod
+      url: https://novusintelligencesolutions.com
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WEB_S3_BUCKET: ${{ vars.WEB_S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          VITE_NOVUS_API_URL: ${{ vars.VITE_NOVUS_API_URL }}
+          VITE_DEMO_MODE: "false"
+        run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-west-1
+      - name: Sync S3
+        run: |
+          test -n "$WEB_S3_BUCKET"
+          # Assets con hash: caché larga. HTML: siempre revalidar.
+          aws s3 sync dist "s3://${WEB_S3_BUCKET}/" --delete --region us-west-1 \
+            --exclude "*.html" --exclude "pruebas/*" \
+            --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync dist "s3://${WEB_S3_BUCKET}/" --delete --region us-west-1 \
+            --exclude "*" --include "*.html" --exclude "pruebas/*" \
+            --cache-control "no-cache"
+      - name: Invalidate CloudFront
+        run: |
+          test -n "$CLOUDFRONT_DISTRIBUTION_ID"
+          aws cloudfront create-invalidation --region us-east-1 \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
+      - name: Smoke test
+        run: |
+          URL="${{ vars.WEB_PUBLIC_URL }}"
+          test -n "$URL"
           for p in / /services /contact; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p")
             echo "$p → $code"; test "$code" = 200
