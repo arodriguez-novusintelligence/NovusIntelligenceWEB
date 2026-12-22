@@ -2,7 +2,8 @@
 #   Pull request → lint + build (sin desplegar)
 #   Push a main  → lint + build + despliegue DEV → (aprobación manual) → despliegue PROD
 # DEV  (environment dev,  sa-east-1): secrets AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-#      vars WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL
+#      vars WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL, WEB_PUBLIC_URL
+#      Dominio: dev.novusintelligencesolutions.com (no indexable).
 # PROD (environment prod, us-west-1): sin claves; rol OIDC en var AWS_ROLE_ARN
 #      vars WEB_S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID, VITE_NOVUS_API_URL, WEB_PUBLIC_URL
 #      El environment prod exige aprobación y solo acepta la rama main.
@@ -77,7 +78,8 @@ jobs:
             --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
       - name: Smoke test
         run: |
-          URL="${{ vars.WEB_PUBLIC_URL || 'https://d1bfu6klutpp8m.cloudfront.net' }}"
+          URL="${{ vars.WEB_PUBLIC_URL }}"
+          test -n "$URL"
           for p in / /services /contact; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p")
             echo "$p → $code"; test "$code" = 200
