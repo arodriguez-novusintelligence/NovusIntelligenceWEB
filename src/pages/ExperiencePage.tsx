@@ -6,6 +6,7 @@ import { experience as t } from "@/content/experience";
 import { demoMap, productMap } from "@/content/portfolio";
 import type { Demo, DemoId, DemoProps, ProductId } from "@/types/portfolio";
 import { demoLoaders } from "@/demos/registry";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import { cn } from "@/utils/cn";
 
 const demoComponents: Partial<Record<DemoId, LazyExoticComponent<ComponentType<DemoProps>>>> = {};
@@ -14,10 +15,8 @@ for (const [id, load] of Object.entries(demoLoaders)) demoComponents[id as DemoI
 const demos: Demo[] = Object.values(demoMap);
 const isAvailable = (id: DemoId) => Boolean(demoComponents[id]);
 
-const linkPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const linkOutline =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-border/60 bg-background/60 px-6 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const linkPrimary = buttonVariants();
+const linkOutline = buttonVariants({ variant: "outline" });
 
 function Notice({ className }: { className?: string }) {
   return (

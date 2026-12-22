@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, FlaskConical } from "lucide-react";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
 import { DIVISIONS, demoMap, demoPath, productMap, products, resolveProductId, statusLabel } from "@/content/portfolio";
 import { hasDemo } from "@/demos/registry";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import { Card } from "@/components/ui/Card";
 import { CTA } from "@/components/sections/CTA";
 
@@ -25,8 +25,8 @@ export function SolutionDetailPage() {
         <section className="py-32 text-center">
           <h1 className="font-display text-4xl font-bold">Solución no encontrada</h1>
           <p className="mt-4 text-muted-foreground">El enlace &quot;{slug}&quot; no corresponde a ninguna solución.</p>
-          <Link to="/solutions" className="mt-8 inline-block">
-            <Button>Volver al catálogo</Button>
+          <Link to="/solutions" className={buttonVariants({ className: "mt-8" })}>
+            Volver al catálogo
           </Link>
         </section>
       </>
@@ -71,24 +71,18 @@ export function SolutionDetailPage() {
               <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{product.short}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {demoReady ? (
-                  <Link to={demoPath(product.id)}>
-                    <Button size="lg">
-                      {product.cta.demo}
-                      <ArrowRight className="h-4 w-4" aria-hidden />
-                    </Button>
+                  <Link to={demoPath(product.id)} className={buttonVariants({ size: "lg" })}>
+                    {product.cta.demo}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 ) : (
-                  <a href="#demo">
-                    <Button size="lg">
-                      {product.cta.demo}
-                      <ArrowRight className="h-4 w-4" aria-hidden />
-                    </Button>
+                  <a href="#demo" className={buttonVariants({ size: "lg" })}>
+                    {product.cta.demo}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
                   </a>
                 )}
-                <Link to={contactHref}>
-                  <Button size="lg" variant="outline">
-                    {product.cta.contact}
-                  </Button>
+                <Link to={contactHref} className={buttonVariants({ size: "lg", variant: "outline" })}>
+                  {product.cta.contact}
                 </Link>
               </div>
             </div>
@@ -184,11 +178,12 @@ export function SolutionDetailPage() {
                     : "Consulta con el equipo las opciones de demostración para esta solución."}
                 </p>
               </div>
-              <Link to={demoReady ? demoPath(product.id) : contactHref} className="shrink-0">
-                <Button size="lg">
-                  {demoReady ? product.cta.demo : "Consultar opciones de demostración"}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Button>
+              <Link
+                to={demoReady ? demoPath(product.id) : contactHref}
+                className={buttonVariants({ size: "lg", className: "shrink-0" })}
+              >
+                {demoReady ? product.cta.demo : "Consultar opciones de demostración"}
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </Card>

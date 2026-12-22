@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 
 export function NotFoundPage() {
   return (
@@ -15,8 +15,8 @@ export function NotFoundPage() {
         <p className="mt-4 max-w-md text-muted-foreground">
           La ruta que buscas no existe o fue movida.
         </p>
-        <Link to="/" className="mt-8">
-          <Button>Volver al inicio</Button>
+        <Link to="/" className={buttonVariants({ className: "mt-8" })}>
+          Volver al inicio
         </Link>
       </section>
     </>
