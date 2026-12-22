@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState, type ComponentType, type LazyExoticComponent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, FlaskConical, RotateCcw } from "lucide-react";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
@@ -104,16 +104,39 @@ function ExperienceIndex() {
   );
 }
 
-function DemoView({ demo }: { demo: Demo }) {
-  const [searchParams] = useSearchParams();
-  const fromParam = searchParams.get("from");
-  // Solo se acepta un origen que pertenezca a la demo.
-  const from = demo.productIds.find((id) => id === fromParam) as ProductId | undefined;
+// Este componente se monta dentro de Suspense, una vez cargada la demo.
+function Attempt({
+  component: Component,
+  demoId,
+  productId,
+  onComplete,
+}: DemoProps & { component: ComponentType<DemoProps>; demoId: DemoId }) {
+  const started = useRef(false);
+  const finished = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    window.dispatchEvent(new CustomEvent("novus:demo-start", { detail: { demoId } }));
+  }, [demoId]);
+
+  const finish = useCallback(() => {
+    if (finished.current) return;
+    finished.current = true;
+    onComplete();
+    window.dispatchEvent(new CustomEvent("novus:demo-complete", { detail: { demoId } }));
+  }, [demoId, onComplete]);
+
+  return <Component productId={productId} onComplete={finish} />;
+}
+
+function DemoView({ demo, from }: { demo: Demo; from?: ProductId }) {
   const [attempt, setAttempt] = useState(0);
-  const runKey = `${demo.id}:${from ?? ""}:${attempt}`;
-  const [completedKey, setCompletedKey] = useState<string | null>(null);
-  const completed = completedKey === runKey;
-  const onComplete = useCallback(() => setCompletedKey(runKey), [runKey]);
+  const [completed, setCompleted] = useState(false);
+  const onComplete = useCallback(() => setCompleted(true), []);
+  function restart() {
+    setCompleted(false);
+    setAttempt((n) => n + 1);
+  }
   const DemoComponent = demoComponents[demo.id];
   const contactHref = `/contact?interest=${from ?? demo.productIds[0]}`;
   const product = from ? productMap[from] : undefined;
@@ -163,7 +186,7 @@ function DemoView({ demo }: { demo: Demo }) {
             {DemoComponent && (
               <button
                 type="button"
-                onClick={() => setAttempt((n) => n + 1)}
+                onClick={restart}
                 className={cn(linkOutline, "shrink-0")}
               >
                 <RotateCcw className="h-4 w-4" aria-hidden />
@@ -175,7 +198,13 @@ function DemoView({ demo }: { demo: Demo }) {
           <div className="mt-6">
             {DemoComponent ? (
               <Suspense fallback={<p className="py-16 text-center text-muted-foreground">{t.loading}</p>}>
-                <DemoComponent key={runKey} onComplete={onComplete} productId={from} />
+                <Attempt
+                  key={attempt}
+                  component={DemoComponent}
+                  demoId={demo.id}
+                  productId={from}
+                  onComplete={onComplete}
+                />
               </Suspense>
             ) : (
               <div className="rounded-2xl border border-border/60 p-8 text-center">
@@ -197,7 +226,7 @@ function DemoView({ demo }: { demo: Demo }) {
                   {t.contact}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
-                <button type="button" onClick={() => setAttempt((n) => n + 1)} className={linkOutline}>
+                <button type="button" onClick={restart} className={linkOutline}>
                   {t.repeat}
                 </button>
                 <Link to="/experience" className={linkOutline}>
@@ -214,6 +243,7 @@ function DemoView({ demo }: { demo: Demo }) {
 
 export function ExperiencePage() {
   const { demoId } = useParams<{ demoId?: string }>();
+  const [searchParams] = useSearchParams();
   if (!demoId) return <ExperienceIndex />;
   if (!Object.prototype.hasOwnProperty.call(demoMap, demoId)) {
     return (
@@ -230,6 +260,7 @@ export function ExperiencePage() {
     );
   }
   const demo = demoMap[demoId as DemoId];
-  // key: cambiar de demo monta un estado nuevo (intento, origen y completado).
-  return <DemoView key={demo.id} demo={demo} />;
+  // Solo un cambio de demo u origen válido reinicia tanto el flujo como su cierre.
+  const from = demo.productIds.find((id) => id === searchParams.get("from"));
+  return <DemoView key={demo.id + ":" + (from ?? "")} demo={demo} from={from} />;
 }
