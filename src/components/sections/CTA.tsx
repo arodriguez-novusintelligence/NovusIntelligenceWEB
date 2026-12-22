@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 
 export function CTA() {
   return (
@@ -17,20 +17,12 @@ export function CTA() {
           Te acompañamos en el diagnóstico, el diseño y la operación. Una sesión inicial, sin compromiso.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/contact">
-            <Button size="lg" className="shadow-glow hover:opacity-95">
-              Agenda una demo
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+          <Link to="/contact" className={buttonVariants({ size: "lg", className: "shadow-glow hover:opacity-95" })}>
+            Agenda una demo
+            <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/solutions">
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-border bg-card/30 text-foreground hover:bg-card/60"
-            >
-              Explorar soluciones
-            </Button>
+          <Link to="/solutions" className={buttonVariants({ variant: "outline", size: "lg", className: "border-border bg-card/30 text-foreground hover:bg-card/60" })}>
+            Explorar soluciones
           </Link>
         </div>
       </div>

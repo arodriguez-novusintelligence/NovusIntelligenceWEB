@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
 import { NovusLogo } from "@/components/marketing/NovusLogo";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import { NOVUS_DEMO_EVENT } from "@/components/sections/NovusDevFrameworkDemo";
 import { cn } from "@/utils/cn";
 
@@ -58,8 +58,8 @@ export function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Link to="/contact">
-            <Button size="sm">Agenda una demo</Button>
+          <Link to="/contact" className={buttonVariants({ size: "sm" })}>
+            Agenda una demo
           </Link>
         </div>
 
@@ -100,8 +100,12 @@ export function Header() {
               </li>
             ))}
             <li className="pt-2">
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full">Agenda una demo</Button>
+              <Link
+                to="/contact"
+                onClick={() => setMobileOpen(false)}
+                className={buttonVariants({ className: "w-full" })}
+              >
+                Agenda una demo
               </Link>
             </li>
           </ul>
