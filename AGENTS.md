@@ -26,7 +26,7 @@ Los dos agentes tienen el MCP `agent-bridge`, con un tablero compartido de proye
   - `content/`: textos y datos del sitio (`site.ts`, `services.ts`, `solutions.ts`, `cases.ts`). Cambia los textos aquí, no en los componentes.
   - `services/`: llamadas a la API (`contact.ts`).
 - **Variables de entorno:** `VITE_NOVUS_API_URL` y `VITE_DEMO_MODE` (`false` en builds productivos). Copia `.env.example` a `.env.local`. No versiones `.env*` salvo `.env.example`.
-- **CI/CD** (`.github/workflows/deploy-dev.yml`): un PR a `main` corre lint y build; un push a `main` además despliega en DEV (S3 + CloudFront). Por eso **fusionar en `main` es desplegar**: ningún agente hace push ni merge a `main`.
+- **CI/CD** (`.github/workflows/deploy-dev.yml`): un PR a `main` corre lint y build. Un push a `main` despliega en DEV (https://dev.novusintelligencesolutions.com) y después espera aprobación humana para desplegar en PROD (https://novusintelligencesolutions.com). Por eso **fusionar en `main` es desplegar en DEV**: ningún agente hace push ni merge a `main`, ni aprueba el despliegue a PROD.
 
 ## Convenciones
 
