@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { FileText, ScanLine } from "lucide-react";
 import type { DemoProps } from "@/types/portfolio";
 import { bill as t } from "@/content/invoiceDemo";
@@ -43,6 +43,14 @@ export default function Invoice({ onComplete }: DemoProps) {
       ))}
     </dl>
   );
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const status = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    if (last === "duplicate" || last === "registered") status.current?.focus();
+    if (last === "validated" || last === "approved")
+      nextButton.current?.focus();
+  }, [last]);
+
   function send(event: Action) {
     const next = transition(review, event);
     setReview(next);
@@ -117,6 +125,7 @@ export default function Invoice({ onComplete }: DemoProps) {
           {stage === "review" && (
             <button
               type="button"
+              ref={nextButton}
               className={action}
               disabled={last === "duplicate"}
               onClick={() => send({ type: "validate" })}
@@ -127,6 +136,7 @@ export default function Invoice({ onComplete }: DemoProps) {
           {stage === "validated" && (
             <button
               type="button"
+              ref={nextButton}
               className={action}
               onClick={() => send({ type: "approve" })}
             >
@@ -136,13 +146,19 @@ export default function Invoice({ onComplete }: DemoProps) {
           {stage === "approved" && (
             <button
               type="button"
+              ref={nextButton}
               className={action}
               onClick={() => send({ type: "register" })}
             >
               {t.register}
             </button>
           )}
-          <p role="status" className="rounded-xl bg-muted p-3 font-semibold">
+          <p
+            tabIndex={-1}
+            ref={status}
+            role="status"
+            className="rounded-xl bg-muted p-3 font-semibold"
+          >
             {t.entries[last]}
           </p>
         </section>

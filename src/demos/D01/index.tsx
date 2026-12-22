@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { MessagesSquare, Store, Minus } from "lucide-react";
 import type { DemoProps } from "@/types/portfolio";
 import { shop as t } from "@/content/commerceDemo";
@@ -27,10 +27,32 @@ export default function Commerce({ onComplete }: DemoProps) {
   const product = stock[selected];
   const shopping = order.stage === "cart";
   const full = order.cart[selected] >= product.units;
+  const completed = useRef(false);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const status = useRef<HTMLParagraphElement>(null);
+  const cartTitle = useRef<HTMLHeadingElement>(null);
+  const previous = useRef(order);
+  useLayoutEffect(() => {
+    const before = previous.current;
+    previous.current = order;
+    if (before.stage !== order.stage) {
+      const button = nextButton.current;
+      (button && !button.disabled ? button : status.current)?.focus();
+    } else if (
+      before.cart !== order.cart &&
+      document.activeElement === document.body
+    ) {
+      cartTitle.current?.focus();
+    }
+  }, [order]);
+
   function send(event: Action) {
     const next = transition(order, event);
     setOrder(next);
-    if (next !== order && next.stage === "sent") onComplete();
+    if (!completed.current && next.stage === "sent") {
+      completed.current = true;
+      onComplete();
+    }
   }
   return (
     <div className={columns}>
@@ -86,6 +108,7 @@ export default function Commerce({ onComplete }: DemoProps) {
             <button
               type="button"
               className={action}
+              ref={nextButton}
               disabled={full}
               onClick={() => send({ type: "add", index: selected })}
             >
@@ -96,7 +119,13 @@ export default function Commerce({ onComplete }: DemoProps) {
             </p>
           </>
         )}
-        <h3 className="border-t border-border pt-3 font-semibold">{t.cart}</h3>
+        <h3
+          ref={cartTitle}
+          tabIndex={-1}
+          className="border-t border-border pt-3 font-semibold"
+        >
+          {t.cart}
+        </h3>
         <div aria-live="polite">
           {order.cart.map(
             (n, i) =>
@@ -152,6 +181,7 @@ export default function Commerce({ onComplete }: DemoProps) {
           <button
             type="button"
             className={option}
+            ref={nextButton}
             onClick={() => setOrder(initialOrder())}
           >
             {t.restart}
@@ -163,13 +193,19 @@ export default function Commerce({ onComplete }: DemoProps) {
           <Store aria-hidden />
           {t.merchant}
         </h2>
-        <p role="status" className="rounded-xl bg-muted p-4 font-semibold">
+        <p
+          tabIndex={-1}
+          ref={status}
+          role="status"
+          className="rounded-xl bg-muted p-4 font-semibold"
+        >
           {t.stages[order.stage]}
         </p>
         {order.stage === "pending" && (
           <button
             type="button"
             className={action}
+            ref={nextButton}
             onClick={() => send({ type: "payment" })}
           >
             {t.pay}
@@ -179,6 +215,7 @@ export default function Commerce({ onComplete }: DemoProps) {
           <button
             type="button"
             className={action}
+            ref={nextButton}
             onClick={() => send({ type: "ship" })}
           >
             {t.ship}
