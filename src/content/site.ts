@@ -25,6 +25,7 @@ export const nav = {
     { label: "Inicio", to: "/" },
     { label: "Servicios", to: "/services" },
     { label: "Soluciones", to: "/solutions" },
+    { label: "Demos", to: "/experience" },
     { label: "Nosotros", to: "/about" },
     { label: "Casos", to: "/cases" },
     { label: "Contacto", to: "/contact" },

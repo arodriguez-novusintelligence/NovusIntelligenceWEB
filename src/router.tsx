@@ -28,6 +28,9 @@ const DataTreatmentPage = lazy(() =>
 const TermsPage = lazy(() =>
   import("@/pages/LegalPages").then((m) => ({ default: m.TermsPage })),
 );
+const ExperiencePage = lazy(() =>
+  import("@/pages/ExperiencePage").then((m) => ({ default: m.ExperiencePage })),
+);
 const NotFoundPage = lazy(() =>
   import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })),
 );
@@ -63,6 +66,22 @@ export const router = createBrowserRouter([
         element: (
           <LazyPage>
             <SolutionDetailPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "experience",
+        element: (
+          <LazyPage>
+            <ExperiencePage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "experience/:demoId",
+        element: (
+          <LazyPage>
+            <ExperiencePage />
           </LazyPage>
         ),
       },

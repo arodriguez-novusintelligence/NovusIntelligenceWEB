@@ -1,7 +1,8 @@
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, FlaskConical } from "lucide-react";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
-import { DIVISIONS, demoMap, productMap, products, resolveProductId, statusLabel } from "@/content/portfolio";
+import { DIVISIONS, demoMap, demoPath, productMap, products, resolveProductId, statusLabel } from "@/content/portfolio";
+import { hasDemo } from "@/demos/registry";
 import { buttonVariants } from "@/components/ui/buttonVariants";
 import { Card } from "@/components/ui/Card";
 import { CTA } from "@/components/sections/CTA";
@@ -38,6 +39,7 @@ export function SolutionDetailPage() {
   const Icon = product.icon;
   const related = products.filter((p) => p.division === product.division && p.id !== product.id).slice(0, 3);
   const contactHref = `/contact?interest=${product.id}`;
+  const demoReady = hasDemo(product.demoId);
 
   return (
     <>
@@ -68,10 +70,17 @@ export function SolutionDetailPage() {
               <h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">{product.name}</h1>
               <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{product.short}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#demo" className={buttonVariants({ size: "lg" })}>
-                  {product.cta.demo}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </a>
+                {demoReady ? (
+                  <Link to={demoPath(product.id)} className={buttonVariants({ size: "lg" })}>
+                    {product.cta.demo}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                ) : (
+                  <a href="#demo" className={buttonVariants({ size: "lg" })}>
+                    {product.cta.demo}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </a>
+                )}
                 <Link to={contactHref} className={buttonVariants({ size: "lg", variant: "outline" })}>
                   {product.cta.contact}
                 </Link>
@@ -164,11 +173,16 @@ export function SolutionDetailPage() {
                 <h2 className="mt-3 font-display text-2xl font-bold">{demo.title}</h2>
                 <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{demo.summary}</p>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  Consulta con el equipo las opciones de demostración para esta solución.
+                  {demoReady
+                    ? "Recorre el escenario interactivo en el Experience Center y reinícialo cuando quieras."
+                    : "Consulta con el equipo las opciones de demostración para esta solución."}
                 </p>
               </div>
-              <Link to={contactHref} className={buttonVariants({ size: "lg", className: "shrink-0" })}>
-                Consultar opciones de demostración
+              <Link
+                to={demoReady ? demoPath(product.id) : contactHref}
+                className={buttonVariants({ size: "lg", className: "shrink-0" })}
+              >
+                {demoReady ? product.cta.demo : "Consultar opciones de demostración"}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
