@@ -1,44 +1,32 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { DIVISIONS, products, productsByDivision } from "@/content/portfolio";
+import { divisionsSection as t } from "@/content/home";
 import { buttonVariants } from "@/components/ui/buttonVariants";
+import { SectionHeading } from "./SectionHeading";
 
 export function SolutionsGrid() {
   return (
-    <section className="relative py-24">
+    <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Nuestras soluciones
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
-              Cuatro divisiones para{" "}
-              <span className="text-gradient-brand">cada parte de tu negocio</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            {products.length} soluciones de IA para operar, vender, crear contenido e integrar tecnología, cada una
-            con su demostración.
-          </p>
-        </div>
+        <SectionHeading eyebrow={t.eyebrow} title={t.title} intro={t.intro(products.length)} />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {DIVISIONS.map((division) => {
             const Icon = division.icon;
             const items = productsByDivision(division.id);
             return (
-              <div
+              <article
                 key={division.id}
-                className="flex flex-col rounded-2xl border border-border/60 bg-gradient-card p-6 shadow-card"
+                className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card"
               >
                 <div className="flex items-center gap-4">
-                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground">
-                    <Icon className="h-6 w-6" aria-hidden />
+                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                    <Icon className="h-5 w-5" aria-hidden />
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-semibold text-foreground">{division.name}</h3>
-                    <p className="text-xs uppercase tracking-widest text-muted-foreground">{division.tagline}</p>
+                    <p className="text-sm text-muted-foreground">{division.tagline}</p>
                   </div>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{division.description}</p>
@@ -47,7 +35,7 @@ export function SolutionsGrid() {
                     <li key={p.id}>
                       <Link
                         to={`/solutions/${p.slug}`}
-                        className="inline-block rounded-full border border-border/60 px-3 py-1 text-xs text-foreground transition hover:border-primary/60 hover:text-primary"
+                        className="inline-block rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {p.name.replace(/^NOVUS /, "")}
                       </Link>
@@ -56,18 +44,20 @@ export function SolutionsGrid() {
                 </ul>
                 <Link
                   to={`/solutions?division=${division.id}`}
-                  className="mt-5 inline-flex items-center text-xs font-semibold uppercase tracking-widest text-primary"
+                  className="mt-5 inline-flex items-center gap-1 self-start rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Ver {items.length} soluciones →
+                  {t.seeAll(items.length)}
+                  <span className="sr-only"> de {division.name}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        <div className="mt-10 text-center">
-          <Link to="/solutions" className={buttonVariants({ size: "lg", variant: "outline" })}>
-            Ver el catálogo completo
+        <div className="mt-10">
+          <Link to="/solutions" className={buttonVariants({ variant: "outline" })}>
+            {t.catalog}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
