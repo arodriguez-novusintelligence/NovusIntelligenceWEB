@@ -19,7 +19,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {nav.main.map((item) => (
             <NavLink
               key={item.to}
@@ -46,7 +46,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <ThemeSwitcher />
           <Link to="/contact" className={buttonVariants({ size: "sm" })}>
             Agenda una demo
@@ -55,7 +55,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-header-foreground md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-header-foreground lg:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={mobileOpen}
@@ -66,7 +66,7 @@ export function Header() {
 
       {mobileOpen && (
         <nav
-          className="border-t border-border/60 bg-header-surface md:hidden"
+          className="border-t border-border/60 bg-header-surface lg:hidden"
           aria-label="Menú móvil"
         >
           <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">

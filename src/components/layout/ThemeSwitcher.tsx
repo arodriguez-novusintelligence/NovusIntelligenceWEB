@@ -1,7 +1,7 @@
 import { useRef, type KeyboardEvent } from "react";
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "@/theme/themeContext";
-import { DAY_END_MINUTES, DAY_START_MINUTES, type ThemePreference } from "@/theme/themeCore";
+import { DAY_END_MINUTES, DAY_START_MINUTES, themeForTime, type ThemePreference } from "@/theme/themeCore";
 import { cn } from "@/utils/cn";
 
 const OPTIONS: { value: ThemePreference; label: string; icon: LucideIcon }[] = [
@@ -27,7 +27,9 @@ export function ThemeSwitcher({ variant = "compact", className }: ThemeSwitcherP
   const { preference, theme, setPreference } = useTheme();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const compact = variant === "compact";
-  const autoHint = `ahora ${theme === "dark" ? "oscuro" : "claro"} según la hora`;
+  // Con selección manual, el aviso describe lo que haría el modo automático, no el tema elegido.
+  const autoTheme = preference === "auto" ? theme : themeForTime(new Date());
+  const autoHint = `ahora ${autoTheme === "dark" ? "oscuro" : "claro"} según la hora`;
 
   const select = (index: number) => {
     const option = OPTIONS[(index + OPTIONS.length) % OPTIONS.length];
