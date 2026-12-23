@@ -5,6 +5,7 @@ import { nav } from "@/content/site";
 import { NovusLogo } from "@/components/marketing/NovusLogo";
 import { buttonVariants } from "@/components/ui/buttonVariants";
 import { cn } from "@/utils/cn";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,7 +14,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-header-surface shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center" aria-label="Inicio Novus" onClick={() => setMobileOpen(false)}>
-          <span className="rounded-lg bg-navy-deep p-1.5">
+          <span className="dark rounded-lg bg-brand-plate p-1.5">
             <NovusLogo size={36} />
           </span>
         </Link>
@@ -45,7 +46,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeSwitcher />
           <Link to="/contact" className={buttonVariants({ size: "sm" })}>
             Agenda una demo
           </Link>
@@ -87,6 +89,9 @@ export function Header() {
                 </NavLink>
               </li>
             ))}
+            <li className="px-3 pt-3">
+              <ThemeSwitcher variant="full" />
+            </li>
             <li className="pt-2">
               <Link
                 to="/contact"

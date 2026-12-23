@@ -6,8 +6,8 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-hero">
       <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
-      <div className="absolute -left-32 top-32 h-72 w-72 rounded-full bg-primary/20 blur-3xl" aria-hidden />
-      <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" aria-hidden />
+      <div className="absolute -left-32 top-32 h-72 w-72 rounded-full bg-primary/10 blur-3xl dark:bg-primary/20" aria-hidden />
+      <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-secondary/5 blur-3xl dark:bg-secondary/20" aria-hidden />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:py-32 lg:px-8">
         <div>
@@ -67,7 +67,7 @@ export function Hero() {
 
         <div className="relative flex items-center justify-center">
           <div className="group relative aspect-square w-full max-w-md">
-            <div className="absolute inset-0 animate-novus-pulse rounded-full bg-gradient-brand opacity-30 blur-3xl" />
+            <div className="absolute inset-0 hidden animate-novus-pulse rounded-full bg-gradient-brand opacity-30 blur-3xl dark:block" />
             <div className="relative flex h-full w-full items-center justify-center rounded-3xl border border-border/60 bg-gradient-card p-8 shadow-elevated transition-transform duration-300 group-hover:scale-[1.02]">
               <img
                 src="/assets/novus/logo.jpeg"

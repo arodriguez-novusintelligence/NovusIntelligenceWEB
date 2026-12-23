@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // Tema oscuro activado por la clase .dark en <html> (src/theme/ThemeProvider).
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -18,17 +20,28 @@ export default {
           DEFAULT: "hsl(var(--muted) / <alpha-value>)",
           foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
         },
+        accent: {
+          DEFAULT: "hsl(var(--accent) / <alpha-value>)",
+          foreground: "hsl(var(--accent-foreground) / <alpha-value>)",
+        },
         border: "hsl(var(--border) / <alpha-value>)",
-        card: "hsl(var(--card) / <alpha-value>)",
+        ring: "hsl(var(--ring) / <alpha-value>)",
+        card: {
+          DEFAULT: "hsl(var(--card) / <alpha-value>)",
+          foreground: "hsl(var(--card-foreground) / <alpha-value>)",
+        },
+        success: "hsl(var(--success) / <alpha-value>)",
+        destructive: "hsl(var(--destructive) / <alpha-value>)",
+        "brand-plate": "hsl(var(--brand-plate) / <alpha-value>)",
         "navy-deep": "hsl(var(--navy-deep) / <alpha-value>)",
         "navy-surface": "hsl(var(--navy-surface) / <alpha-value>)",
         "navy-elevated": "hsl(var(--navy-elevated) / <alpha-value>)",
-        // Barra superior clara (menú blanco)
-        "header-surface": "#ffffff",
-        "header-foreground": "hsl(var(--navy-deep) / <alpha-value>)",
-        "header-muted": "#47506a",
-        "header-muted-hover": "hsl(var(--navy-deep) / <alpha-value>)",
-        "header-muted-bg": "#e8edf3",
+        // Cabecera: tokens que cambian con el tema (antes colores fijos)
+        "header-surface": "hsl(var(--header-surface) / <alpha-value>)",
+        "header-foreground": "hsl(var(--header-foreground) / <alpha-value>)",
+        "header-muted": "hsl(var(--header-muted) / <alpha-value>)",
+        "header-muted-hover": "hsl(var(--header-foreground) / <alpha-value>)",
+        "header-muted-bg": "hsl(var(--header-muted-bg) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Space Grotesk", "system-ui", "sans-serif"],
@@ -36,9 +49,10 @@ export default {
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px hsl(var(--primary) / 0.25)",
-        card: "0 8px 32px hsl(0 0% 0% / 0.25)",
-        elevated: "0 24px 48px hsl(0 0% 0% / 0.35)",
+        // Dependen del tema: sombra suave en claro, brillo azul discreto en oscuro
+        glow: "0 6px 18px -8px hsl(var(--shadow-color) / calc(var(--shadow-strength) * 0.6)), 0 0 40px -12px hsl(var(--primary) / calc(0.35 * var(--glow-strength)))",
+        card: "0 10px 30px -12px hsl(var(--shadow-color) / var(--shadow-strength))",
+        elevated: "0 20px 50px -20px hsl(var(--shadow-color) / calc(var(--shadow-strength) * 1.5)), 0 0 0 1px hsl(var(--foreground) / 0.05)",
       },
       animation: {
         "novus-pulse": "novus-pulse 4s ease-in-out infinite",
