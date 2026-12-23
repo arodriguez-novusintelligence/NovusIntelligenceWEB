@@ -86,3 +86,6 @@ export const methodSection = {
   ],
   services: "Ver servicios",
 };
+
+/** Producto de la tienda (D01) que muestra la vista previa del hero, por nombre y talla. */
+export const heroShopPick = { category: "Calzado", item: "Tenis urbanos", size: "39" } as const;

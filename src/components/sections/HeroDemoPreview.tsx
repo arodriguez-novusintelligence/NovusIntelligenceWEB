@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, CheckCircle2, FlaskConical } from "lucide-react";
-import { heroPreview, heroScenarios, heroSteps as s } from "@/content/home";
+import { heroPreview, heroScenarios, heroShopPick, heroSteps as s } from "@/content/home";
 import { bill } from "@/content/invoiceDemo";
 import { shop } from "@/content/commerceDemo";
 import { demoPath } from "@/content/portfolio";
@@ -54,7 +54,8 @@ function InvoiceFlow() {
             {invoice.supplier} · {bill.nit} {invoice.nit}
           </p>
         </div>,
-        <dl key="fields" className={cn(box, "space-y-1")}>
+        <div key="fields" className={cn(box, "space-y-1")}>
+          <dl className="space-y-1">
           <div className={line}>
             <dt className="text-muted-foreground">{bill.base}</dt>
             <dd className="tabular-nums">{pesos(invoice.base)}</dd>
@@ -70,8 +71,9 @@ function InvoiceFlow() {
               {pesos(read)}
             </dd>
           </div>
+          </dl>
           <p className="text-xs text-muted-foreground">{s.mismatch}</p>
-        </dl>,
+        </div>,
         <div key="review" className={cn(box, "space-y-1")}>
           <div className={line}>
             <span>{bill.total}</span>
@@ -88,16 +90,18 @@ function InvoiceFlow() {
 }
 
 function CommerceFlow() {
-  const shoe = stock[3];
+  // Variante y recomendación por nombre, no por posición en las listas de la demo.
+  const category = shop.categories.indexOf(heroShopPick.category);
+  const shoe = stock.find((v) => v.item === heroShopPick.item && v.size === heroShopPick.size)!;
   return (
     <Steps titles={s.commerce}>
       {[
         <div key="ask" className="space-y-2 text-sm">
           <p className="ml-auto w-fit max-w-[85%] rounded-xl rounded-br-sm bg-primary px-3 py-2 text-primary-foreground">
-            {shop.categories[1]}
+            {shop.categories[category]}
           </p>
           <p className="w-fit max-w-[85%] rounded-xl rounded-bl-sm border border-border bg-background px-3 py-2 text-foreground">
-            {shop.recommend[1]}
+            {shop.recommend[category]}
           </p>
         </div>,
         <div key="product" className={box}>
@@ -238,7 +242,8 @@ export function HeroDemoPreview() {
           role="tabpanel"
           id={`${baseId}-panel`}
           aria-labelledby={`${baseId}-tab-${scenario.key}`}
-          className="mt-5"
+          tabIndex={0}
+          className="mt-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
         >
           <Flow />
         </div>
