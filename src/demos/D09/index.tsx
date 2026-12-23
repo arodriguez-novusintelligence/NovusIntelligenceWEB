@@ -3,7 +3,7 @@ import type { DemoProps } from "@/types/portfolio";
 import { opportunities as t } from "@/content/scenarios";
 import { Scenario } from "../_shared/Scenario";
 import { useCompletion } from "../_shared/useCompletion";
-import { action, option } from "../_shared/presentation";
+import { action, field } from "../_shared/presentation";
 
 export default function D09({ onComplete }: DemoProps) {
   const finish = useCompletion(onComplete);
@@ -59,7 +59,7 @@ export default function D09({ onComplete }: DemoProps) {
         <label className="block" key={group[0]}>
           {t.filters[i]}
           <select
-            className={option + " mt-2 w-full bg-background"}
+            className={field}
             value={i ? area : region}
             onChange={(e) => (i ? setArea : setRegion)(e.target.value)}
           >

@@ -163,7 +163,7 @@ export default function CreatorDemo({ onComplete }: DemoProps) {
             })}
           </ul>
           {state.error && (
-            <p role="alert" className="rounded-xl border border-border bg-muted p-3 font-medium">
+            <p role="alert" className="rounded-xl border border-destructive bg-muted p-3 font-medium text-destructive">
               {t.errors[state.error]}
             </p>
           )}

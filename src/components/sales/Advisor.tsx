@@ -7,10 +7,12 @@ import { productMap, demoPath, resolveProductId } from "@/content/portfolio";
 import { campaign, consent, track } from "@/services/attribution";
 
 const modules = import.meta.glob("/src/demos/D*/index.tsx");
+const focus =
+  " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const button =
-  "min-h-11 rounded-xl border border-border px-4 py-2 font-semibold hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground";
+  "min-h-11 rounded-xl border border-muted-foreground px-4 py-2 font-semibold hover:bg-accent" + focus;
 const primary =
-  "min-h-11 rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground hover:underline";
+  "min-h-11 rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground hover:underline" + focus;
 export function Advisor() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -223,6 +225,7 @@ export function Advisor() {
           <label className="flex gap-2 text-sm">
             <input
               type="checkbox"
+              className={"h-5 w-5 shrink-0 accent-primary" + focus}
               checked={allowed}
               onChange={(e) => setAllowed(consent(e.target.checked))}
             />
