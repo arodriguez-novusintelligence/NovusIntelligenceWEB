@@ -28,15 +28,12 @@ export function AboutPage() {
         description="Somos Novus Intelligence Solutions. Diseñamos e implementamos soluciones basadas en IA, sistemas multiagente y automatización avanzada."
       />
 
-      <section className="relative overflow-hidden bg-gradient-hero py-24">
-        <div className="absolute inset-0 grid-bg opacity-30" aria-hidden />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="border-b border-border/60 bg-gradient-hero py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Sobre nosotros
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-              Somos <span className="text-gradient-brand">Novus Intelligence Solutions</span>
+            <p className="text-sm font-semibold text-primary">Sobre nosotros</p>
+            <h1 className="mt-3 font-display text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+              Somos <span className="text-primary">Novus Intelligence Solutions</span>
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               Diseñamos e implementamos soluciones basadas en Inteligencia Artificial, sistemas
@@ -48,12 +45,10 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-border/60 bg-gradient-card p-8 shadow-elevated">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Liderazgo
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-bold">{site.founder.name}</h2>
-            <p className="mt-1 text-sm uppercase tracking-widest text-gradient-brand">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
+            <p className="text-sm font-semibold text-primary">Liderazgo</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-foreground">{site.founder.name}</h2>
+            <p className="mt-1 text-sm font-medium uppercase tracking-widest text-muted-foreground">
               {site.founder.role}
             </p>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
@@ -62,19 +57,19 @@ export function AboutPage() {
             </p>
             <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-primary" />
-                <a href={`mailto:${site.email}`} className="hover:text-foreground">
+                <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <a href={`mailto:${site.email}`} className="break-all hover:text-foreground">
                   {site.email}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-primary" />
+                <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a href={site.phoneHref} className="hover:text-foreground">
                   {site.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-primary" />
+                <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 {site.city}
               </li>
             </ul>
@@ -83,22 +78,19 @@ export function AboutPage() {
       </section>
 
       <section className="py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           {VALUES.map((block) => (
-            <div
-              key={block.title}
-              className="rounded-2xl border border-border/60 bg-gradient-card p-6"
-            >
-              <h3 className="font-display text-xl font-bold">{block.title}</h3>
+            <div key={block.title} className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="font-display text-xl font-bold text-foreground">{block.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{block.body}</p>
             </div>
           ))}
         </div>
         <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 px-4">
-          <Link to="/solutions" className={buttonVariants({ className: "shadow-glow hover:opacity-95" })}>
+          <Link to="/solutions" className={buttonVariants()}>
             Ver soluciones
           </Link>
-          <Link to="/contact" className={buttonVariants({ variant: "outline", className: "border-border bg-card/30 hover:bg-card/60" })}>
+          <Link to="/contact" className={buttonVariants({ variant: "outline" })}>
             Hablemos
           </Link>
         </div>

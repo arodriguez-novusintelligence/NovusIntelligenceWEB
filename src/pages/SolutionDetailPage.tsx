@@ -45,29 +45,29 @@ export function SolutionDetailPage() {
     <>
       <PageMetaTags title={product.seo.title} description={product.seo.description} />
 
-      <section className="bg-gradient-hero py-20">
+      <section className="border-b border-border/60 bg-gradient-hero py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Ruta de navegación" className="text-sm text-muted-foreground">
-            <Link to="/solutions" className="hover:text-foreground">Soluciones</Link>
+            <Link to="/solutions" className="underline-offset-4 hover:text-foreground hover:underline">Soluciones</Link>
             <span aria-hidden> / </span>
-            <Link to={`/solutions?division=${product.division}`} className="hover:text-foreground">
+            <Link to={`/solutions?division=${product.division}`} className="underline-offset-4 hover:text-foreground hover:underline">
               {division?.name}
             </Link>
           </nav>
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary/10">
-              <Icon className="h-8 w-8 text-secondary" aria-hidden />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+              <Icon className="h-7 w-7" aria-hidden />
             </div>
             <div>
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full bg-primary/15 px-3 py-1 font-semibold text-primary">
+                <span className="rounded-full bg-accent px-3 py-1 font-semibold text-accent-foreground">
                   {division?.name} · {division?.tagline}
                 </span>
-                <span className="rounded-full border border-border/60 px-3 py-1 text-muted-foreground">
+                <span className="rounded-full border border-border bg-card px-3 py-1 text-muted-foreground">
                   {statusLabel[product.status]}
                 </span>
               </div>
-              <h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">{product.name}</h1>
+              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{product.name}</h1>
               <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{product.short}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {demoReady ? (
@@ -93,14 +93,14 @@ export function SolutionDetailPage() {
       <section className="py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <h2 className="font-display text-2xl font-bold">El problema</h2>
+            <h2 className="font-display text-2xl font-bold text-foreground">El problema</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">{product.problem}</p>
-            <h2 className="mt-10 font-display text-2xl font-bold">La solución</h2>
+            <h2 className="mt-10 font-display text-2xl font-bold text-foreground">La solución</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">{product.description}</p>
-            <h3 className="mt-10 font-display text-xl font-bold">Características</h3>
+            <h3 className="mt-10 font-display text-xl font-bold text-foreground">Características</h3>
             <ul className="mt-4 space-y-3">
               {product.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
+                <li key={f} className="flex items-start gap-2 text-sm text-foreground">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   {f}
                 </li>
@@ -109,31 +109,31 @@ export function SolutionDetailPage() {
           </div>
           <div className="space-y-10">
             <div>
-              <h2 className="font-display text-2xl font-bold">Casos de uso</h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Casos de uso</h2>
               <ul className="mt-4 space-y-3">
                 {product.useCases.map((u) => (
-                  <li key={u} className="rounded-xl border border-border/60 bg-gradient-card px-4 py-3 text-sm">
+                  <li key={u} className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground">
                     {u}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">Beneficios esperados</h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Beneficios esperados</h2>
               <ul className="mt-4 space-y-2">
                 {product.outcomes.map((o) => (
                   <li key={o} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
                     {o}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">Integraciones posibles</h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Integraciones posibles</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {product.integrations.map((i) => (
-                  <li key={i} className="rounded-full border border-border/60 px-3 py-1 text-sm">
+                  <li key={i} className="rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground">
                     {i}
                   </li>
                 ))}
@@ -143,13 +143,13 @@ export function SolutionDetailPage() {
               </p>
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">Pensado para</h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Pensado para</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {product.audience.map((a) => (
                   <li key={a}>
                     <Link
                       to={`/solutions?segment=${encodeURIComponent(a)}`}
-                      className="inline-block rounded-full bg-secondary/10 px-3 py-1 text-sm text-secondary hover:bg-secondary/20"
+                      className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {a}
                     </Link>
@@ -161,9 +161,9 @@ export function SolutionDetailPage() {
         </div>
       </section>
 
-      <section id="demo" className="scroll-mt-24 border-t border-border/60 py-20">
+      <section id="demo" className="scroll-mt-24 border-t border-border/60 bg-navy-deep py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Card className="hover:shadow-none">
+          <Card className="hover:border-border">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -193,15 +193,19 @@ export function SolutionDetailPage() {
       {related.length > 0 && (
         <section className="border-t border-border/60 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold">Más soluciones de {division?.name}</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <h2 className="font-display text-2xl font-bold text-foreground">Más soluciones de {division?.name}</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-3">
               {related.map((rel) => {
                 const RelIcon = rel.icon;
                 return (
-                  <Link key={rel.id} to={`/solutions/${rel.slug}`} className="rounded-2xl">
-                    <Card className="h-full">
+                  <Link
+                    key={rel.id}
+                    to={`/solutions/${rel.slug}`}
+                    className="group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <Card className="h-full group-hover:border-primary/60">
                       <RelIcon className="h-6 w-6 text-primary" aria-hidden />
-                      <h3 className="mt-3 font-display font-bold">{rel.name}</h3>
+                      <h3 className="mt-3 font-display font-bold text-foreground">{rel.name}</h3>
                       <p className="mt-1 text-sm text-muted-foreground">{rel.short}</p>
                     </Card>
                   </Link>
