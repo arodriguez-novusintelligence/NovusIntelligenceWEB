@@ -32,7 +32,7 @@ export function Hero() {
           <p className="mt-6 text-sm text-muted-foreground">
             <Link
               to="/solutions"
-              className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="font-medium text-foreground underline decoration-primary/50 underline-offset-4 hover:decoration-primary focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {hero.catalog}
             </Link>

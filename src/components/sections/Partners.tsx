@@ -6,7 +6,7 @@ const partners = [
 
 export function Partners() {
   return (
-    <section className="py-14">
+    <section className="pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-sm font-medium text-muted-foreground">
           Construimos sobre infraestructura cloud de clase mundial

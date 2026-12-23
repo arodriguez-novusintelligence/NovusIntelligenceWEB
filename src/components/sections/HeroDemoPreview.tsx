@@ -50,7 +50,7 @@ function InvoiceFlow() {
             </span>
             <span className="text-xs text-muted-foreground">{invoice.date}</span>
           </div>
-          <p className="mt-1 truncate text-muted-foreground">
+          <p className="mt-1 text-muted-foreground">
             {invoice.supplier} · {bill.nit} {invoice.nit}
           </p>
         </div>,

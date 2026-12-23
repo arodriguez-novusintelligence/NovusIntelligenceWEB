@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cases } from "@/content/cases";
 import { Globe, MapPin, Building2 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
@@ -14,6 +15,28 @@ const logos: Record<string, { src: string; alt: string; website?: string }> = {
     website: "doevents.com",
   },
 };
+
+/** Placa del logotipo del cliente: muestra un icono hasta que la imagen carga (o si falla). */
+function ClientLogo({ logo }: { logo?: { src: string; alt: string } }) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const showImage = logo && !failed;
+  return (
+    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-accent p-2">
+      {!loaded && <Building2 className="h-7 w-7 text-accent-foreground" aria-hidden />}
+      {showImage && (
+        <img
+          src={logo.src}
+          alt={logo.alt}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={loaded ? "h-full w-full object-contain" : "absolute h-px w-px opacity-0"}
+        />
+      )}
+    </div>
+  );
+}
 
 /** Clientes con proyectos reales (src/content/cases.ts). Solo tokens de tema. */
 export function Testimonials() {
@@ -32,21 +55,7 @@ export function Testimonials() {
             return (
               <article key={caseStudy.id} className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
                 <header className="flex items-start gap-4 border-b border-border pb-6">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-accent p-2">
-                    {logo ? (
-                      <img
-                        src={logo.src}
-                        alt={logo.alt}
-                        loading="lazy"
-                        className="h-full w-full object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                          e.currentTarget.nextElementSibling?.classList.remove("hidden");
-                        }}
-                      />
-                    ) : null}
-                    <Building2 className={`h-7 w-7 text-accent-foreground ${logo ? "hidden" : ""}`} aria-hidden />
-                  </div>
+                  <ClientLogo logo={logo} />
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-primary">{caseStudy.industry}</p>
                     <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-foreground">
