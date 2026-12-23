@@ -133,6 +133,7 @@
     );
   }
 
+  /* Cabecera de página: plano en claro; halo azul/violeta muy discreto en oscuro. */
   .bg-gradient-hero {
     background:
       radial-gradient(
@@ -142,7 +143,7 @@
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 20%,
-        hsl(var(--primary) / calc(0.04 + 0.08 * var(--glow-strength))),
+        hsl(var(--primary) / calc(0.1 * var(--glow-strength))),
         transparent 70%
       ),
       linear-gradient(180deg, hsl(var(--navy-deep)) 0%, hsl(var(--background)) 100%);
@@ -157,7 +158,7 @@
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 0%,
-        hsl(var(--primary) / calc(0.03 + 0.07 * var(--glow-strength))),
+        hsl(var(--primary) / calc(0.07 * var(--glow-strength))),
         transparent 70%
       ),
       linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--navy-deep)) 100%);
