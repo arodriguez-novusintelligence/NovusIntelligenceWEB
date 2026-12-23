@@ -225,7 +225,7 @@ export function HeroDemoPreview() {
               className={cn(
                 "min-h-10 rounded-lg px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 i === active
-                  ? "bg-card text-foreground shadow-sm ring-1 ring-border"
+                  ? "bg-card font-semibold text-foreground shadow-[inset_0_-3px_0_0_hsl(var(--primary))] ring-1 ring-primary"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
