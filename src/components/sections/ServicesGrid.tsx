@@ -1,4 +1,5 @@
 import { services } from "@/content/services";
+import { SectionHeading } from "./SectionHeading";
 
 interface ServicesGridProps {
   heading?: boolean;
@@ -6,43 +7,35 @@ interface ServicesGridProps {
 
 export function ServicesGrid({ heading = true }: ServicesGridProps) {
   return (
-    <section className="relative border-y border-border/60 bg-navy-surface/40 py-20">
+    <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {heading && (
-          <div className="mb-12 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Pilares de servicio
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
-              Cinco capacidades que{" "}
-              <span className="text-gradient-brand">mueven la aguja</span>
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow="Pilares de servicio"
+            title="Cinco capacidades que mueven la aguja"
+            className="mb-12"
+          />
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
             return (
               <article
                 key={service.id}
                 id={service.id}
-                className="group rounded-2xl border border-border/60 bg-gradient-card p-6 shadow-card transition hover:border-primary/50 hover:shadow-glow"
+                className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/50"
               >
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground">
-                  <Icon className="h-5 w-5" />
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                  <Icon className="h-5 w-5" aria-hidden />
                 </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
+                <h3 className="font-display text-lg font-semibold text-foreground">{service.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {service.highlights.map((h) => (
                     <li
                       key={h}
-                      className="rounded-full border border-border bg-background/60 px-2.5 py-0.5 text-[11px] text-muted-foreground"
+                      className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted-foreground"
                     >
                       {h}
                     </li>
@@ -52,7 +45,6 @@ export function ServicesGrid({ heading = true }: ServicesGridProps) {
             );
           })}
         </div>
-
       </div>
     </section>
   );

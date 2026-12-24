@@ -1,23 +1,25 @@
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
 import { Hero } from "@/components/sections/Hero";
-import { Partners } from "@/components/sections/Partners";
-import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { SolutionsGrid } from "@/components/sections/SolutionsGrid";
-import { ImpactStats } from "@/components/sections/ImpactStats";
+import { FeaturedDemos } from "@/components/sections/FeaturedDemos";
+import { Methodology } from "@/components/sections/Methodology";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Partners } from "@/components/sections/Partners";
 import { CTA } from "@/components/sections/CTA";
 import { meta } from "@/content/site";
 
+// Orden de la adenda de diseño: hero con demo → divisiones → demos destacadas →
+// metodología → prueba social verificada → infraestructura → CTA.
 export function LandingPage() {
   return (
     <>
       <PageMetaTags title={meta.defaultTitle} description={meta.defaultDescription} />
       <Hero />
-      <Partners />
-      <ServicesGrid />
       <SolutionsGrid />
-      <ImpactStats />
+      <FeaturedDemos />
+      <Methodology />
       <Testimonials />
+      <Partners />
       <CTA />
     </>
   );

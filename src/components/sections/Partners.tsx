@@ -6,31 +6,26 @@ const partners = [
 
 export function Partners() {
   return (
-    <section className="border-y border-border/60 bg-background py-10">
+    <section className="pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+        <p className="text-center text-sm font-medium text-muted-foreground">
           Construimos sobre infraestructura cloud de clase mundial
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
           {partners.map((partner) => (
-            <span
+            <li
               key={partner.name}
-              className={
-                "font-display text-lg font-bold tracking-tight transition " +
-                (partner.primary
-                  ? "text-gradient-brand text-xl"
-                  : "text-muted-foreground hover:text-foreground")
-              }
+              className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-foreground"
             >
               {partner.name}
               {partner.primary && (
-                <span className="ml-2 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-primary">
+                <span className="rounded-full border border-primary/40 bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">
                   Partner principal
                 </span>
               )}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

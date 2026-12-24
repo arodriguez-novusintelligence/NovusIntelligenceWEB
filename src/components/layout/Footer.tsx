@@ -11,12 +11,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <NovusLogo size={44} />
+            {/* Placa oscura fija del logotipo oficial (mismo tratamiento que la cabecera). */}
+            <span className="dark inline-flex rounded-lg bg-brand-plate p-2">
+              <NovusLogo size={40} />
+            </span>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {site.taglineEs}. Diseñamos, implementamos y operamos soluciones basadas en IA,
               sistemas multiagente y automatización avanzada.
             </p>
-            <p className="mt-4 text-xs uppercase tracking-[0.25em] text-gradient-brand">
+            <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-primary">
               {site.taglineEn}
             </p>
 
@@ -26,27 +29,27 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="rounded-full border border-border p-2 text-muted-foreground transition hover:border-primary hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-4 w-4" aria-hidden />
               </a>
               <a
                 href={site.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="rounded-full border border-border p-2 text-muted-foreground transition hover:border-primary hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Instagram className="h-4 w-4" />
+                <Instagram className="h-4 w-4" aria-hidden />
               </a>
               <a
                 href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="rounded-full border border-border p-2 text-muted-foreground transition hover:border-primary hover:text-primary"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Facebook className="h-4 w-4" />
+                <Facebook className="h-4 w-4" aria-hidden />
               </a>
             </div>
           </div>
@@ -60,7 +63,7 @@ export function Footer() {
                 <li key={s.id}>
                   <Link
                     to={`/services#${s.id}`}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {s.title}
                   </Link>
@@ -78,14 +81,14 @@ export function Footer() {
                 <li key={d.id}>
                   <Link
                     to={`/solutions?division=${d.id}`}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {d.name} · {d.tagline}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/solutions" className="text-muted-foreground hover:text-foreground">
+                <Link to="/solutions" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                   Catálogo completo
                 </Link>
               </li>
@@ -98,26 +101,26 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 h-4 w-4 text-primary" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a href={`mailto:${site.email}`} className="break-all hover:text-foreground">
                   {site.email}
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 h-4 w-4 text-primary" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a href={site.phoneHref} className="hover:text-foreground">
                   {site.phone}
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <span>{site.city}</span>
               </li>
             </ul>
             <ul className="mt-6 space-y-2 text-sm">
               {nav.legal.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="text-muted-foreground hover:text-foreground">
+                  <Link to={item.to} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                     {item.label}
                   </Link>
                 </li>

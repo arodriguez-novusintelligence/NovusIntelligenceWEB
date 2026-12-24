@@ -7,6 +7,7 @@ import type { Division } from "@/types/portfolio";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CTA } from "@/components/sections/CTA";
+import { PageHeader } from "@/components/sections/PageHeader";
 import { cn } from "@/utils/cn";
 
 const MultiAgentDemo = lazy(() =>
@@ -36,10 +37,10 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "min-h-10 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         active
-          ? "border-primary bg-primary/15 text-foreground"
-          : "border-border/60 text-muted-foreground hover:border-primary/50 hover:text-foreground",
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground",
       )}
     >
       {children}
@@ -76,25 +77,21 @@ export function SolutionsPage() {
         title="Soluciones — Novus Intelligence Solutions"
         description="Catálogo de 17 soluciones de IA en cuatro divisiones: Business, Commerce, Creators y Technology. Explora cada producto y su demostración."
       />
-      <section className="bg-gradient-hero py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Soluciones</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold sm:text-5xl">
-            Inteligencia artificial para{" "}
-            <span className="text-gradient-brand">hacer crecer tu negocio</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            {products.length} soluciones en cuatro divisiones. Integramos la IA con tus procesos, canales de venta y
-            sistemas, siempre con apoyo humano.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Soluciones"
+        title={
+          <>
+            Inteligencia artificial para <span className="text-primary">hacer crecer tu negocio</span>
+          </>
+        }
+        intro={`${products.length} soluciones en cuatro divisiones. Integramos la IA con tus procesos, canales de venta y sistemas, siempre con apoyo humano.`}
+      />
 
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-4" role="group" aria-label="Filtros del catálogo">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="mr-2 w-full text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:w-auto">
                 División
               </span>
               <FilterChip active={!division} onClick={() => setFilters({ division: null })}>
@@ -107,7 +104,7 @@ export function SolutionsPage() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="mr-2 w-full text-xs font-semibold uppercase tracking-widest text-muted-foreground sm:w-auto">
                 Para
               </span>
               <FilterChip active={!segment} onClick={() => setFilters({ segment: null })}>
@@ -126,7 +123,7 @@ export function SolutionsPage() {
           </p>
 
           {visible.length === 0 && (
-            <div className="mt-8 rounded-2xl border border-border/60 p-8 text-center">
+            <div className="mt-8 rounded-2xl border border-border bg-card p-8 text-center">
               <p className="text-muted-foreground">No hay soluciones con esta combinación de filtros.</p>
               <Button
                 variant="outline"
@@ -143,26 +140,34 @@ export function SolutionsPage() {
             return (
               <div key={d.id} className="mt-12">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <DivIcon className="h-6 w-6 text-secondary" aria-hidden />
-                  <h2 className="font-display text-2xl font-bold">{d.name}</h2>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                    <DivIcon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-foreground">{d.name}</h2>
                   <span className="text-sm text-muted-foreground">· {d.tagline}</span>
                 </div>
                 <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{d.description}</p>
-                <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {visible
                     .filter((p) => p.division === d.id)
                     .map((p) => {
                       const Icon = p.icon;
                       return (
-                        <Link key={p.id} to={`/solutions/${p.slug}`} className="group rounded-2xl">
-                          <Card className="flex h-full flex-col group-hover:-translate-y-1">
+                        <Link
+                          key={p.id}
+                          to={`/solutions/${p.slug}`}
+                          className="group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                          <Card className="flex h-full flex-col group-hover:border-primary/60">
                             <div className="flex items-start justify-between gap-3">
-                              <Icon className="h-8 w-8 text-secondary" aria-hidden />
-                              <span className="rounded-full border border-border/60 px-2.5 py-0.5 text-[11px] text-muted-foreground">
+                              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                                <Icon className="h-5 w-5" aria-hidden />
+                              </span>
+                              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
                                 {statusLabel[p.status]}
                               </span>
                             </div>
-                            <h3 className="mt-4 font-display text-xl font-bold">{p.name}</h3>
+                            <h3 className="mt-4 font-display text-xl font-bold text-foreground">{p.name}</h3>
                             <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.short}</p>
                             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                               Ver solución
@@ -179,9 +184,9 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border/60 py-16">
+      <section className="border-t border-border/60 bg-navy-deep py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold">Cómo colaboran varios agentes de IA</h2>
+          <h2 className="font-display text-2xl font-bold text-foreground">Cómo colaboran varios agentes de IA</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Una demostración animada de agentes que se reparten una tarea y la coordinan con supervisión humana.
           </p>

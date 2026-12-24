@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Label } from "@/components/ui/Label";
 import { Select } from "@/components/ui/Select";
+import { PageHeader } from "@/components/sections/PageHeader";
 
 interface ContactFormState {
   name: string;
@@ -125,54 +126,50 @@ export function ContactPage() {
         description="Hablemos sobre tu próximo proyecto de IA, automatización o integración cloud."
       />
 
-      <section className="relative overflow-hidden bg-gradient-hero py-20">
-        <div className="absolute inset-0 grid-bg opacity-30" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Contacto</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold sm:text-5xl">
-            Hablemos sobre tu <span className="text-gradient-brand">próximo proyecto</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Cuéntanos tu reto. Respondemos en menos de 24 horas hábiles.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Contacto"
+        title={
+          <>
+            Hablemos sobre tu <span className="text-primary">próximo proyecto</span>
+          </>
+        }
+        intro="Cuéntanos tu reto. Respondemos en menos de 24 horas hábiles."
+      />
 
-      <section className="relative overflow-hidden bg-gradient-section py-20">
-        <div className="absolute inset-0 grid-bg opacity-20" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-10 lg:px-8">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-border/60 bg-navy-elevated p-6 shadow-elevated">
+            <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="font-display text-xl font-bold text-foreground">Datos de contacto</h2>
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 text-primary" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <a href={`mailto:${site.email}`} className="break-all hover:text-foreground">
                     {site.email}
                   </a>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 text-primary" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <a href={site.phoneHref} className="hover:text-foreground">
                     {site.phone}
                   </a>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 text-primary" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <span className="text-foreground">{site.city}</span>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border/60 bg-navy-elevated p-6 shadow-elevated">
+            <div className="rounded-2xl border border-border bg-card p-6">
               <h3 className="font-display font-semibold text-foreground">Horario</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Lunes a viernes · 8:00 — 18:00 (COT)
               </p>
             </div>
 
-            <div className="rounded-2xl border border-primary/20 bg-primary/10 p-6">
-              <h3 className="font-display font-semibold text-primary">Partner principal</h3>
+            <div className="rounded-2xl border border-border bg-accent p-6">
+              <h3 className="font-display font-semibold text-accent-foreground">Partner principal</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Soluciones nativas sobre AWS, con soporte adicional para Azure y Google Cloud.
               </p>
@@ -181,16 +178,16 @@ export function ContactPage() {
 
           <form
             onSubmit={onSubmit}
-            className="rounded-2xl border border-border/60 bg-navy-elevated p-8 shadow-elevated"
+            className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-8"
           >
             {done ? (
               <div className="flex flex-col items-center py-12 text-center">
-                <CheckCircle2 className="h-14 w-14 text-primary" />
+                <CheckCircle2 className="h-14 w-14 text-success" aria-hidden />
                 <h2 className="mt-4 font-display text-2xl font-bold text-foreground">¡Gracias!</h2>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                   {advisor.success}
                 </p>
-                <Button className="mt-6 shadow-glow hover:opacity-95" onClick={() => setDone(false)}>
+                <Button className="mt-6" onClick={() => setDone(false)}>
                   Enviar otro
                 </Button>
               </div>
@@ -209,7 +206,6 @@ export function ContactPage() {
                       onChange={update("name")}
                       autoComplete="name"
                       aria-invalid={!!errors.name}
-                      className="bg-navy-surface/50"
                     />
                     {errors.name && (
                       <p className="text-xs text-destructive" role="alert">
@@ -227,7 +223,6 @@ export function ContactPage() {
                       value={form.company}
                       onChange={update("company")}
                       autoComplete="organization"
-                      className="bg-navy-surface/50"
                     />
                   </div>
                   <div className="space-y-2">
@@ -243,7 +238,6 @@ export function ContactPage() {
                       onChange={update("email")}
                       autoComplete="email"
                       aria-invalid={!!errors.email}
-                      className="bg-navy-surface/50"
                     />
                     {errors.email && (
                       <p className="text-xs text-destructive" role="alert">
@@ -262,7 +256,6 @@ export function ContactPage() {
                       value={form.phone}
                       onChange={update("phone")}
                       autoComplete="tel"
-                      className="bg-navy-surface/50"
                     />
                   </div>
                   <div className="space-y-2 sm:col-span-2">
@@ -274,7 +267,6 @@ export function ContactPage() {
                       name="solutionInterest"
                       value={form.solutionInterest}
                       onChange={update("solutionInterest")}
-                      className="bg-navy-surface/50"
                     >
                       <option value="">Selecciona una solución (opcional)</option>
                       {DIVISIONS.map((d) => (
@@ -301,7 +293,6 @@ export function ContactPage() {
                       onChange={update("message")}
                       placeholder="Cuéntanos brevemente tu reto y objetivos."
                       aria-invalid={!!errors.message}
-                      className="bg-navy-surface/50"
                     />
                     {errors.message && (
                       <p className="text-xs text-destructive" role="alert">
@@ -313,13 +304,14 @@ export function ContactPage() {
                 <div className="mt-4 text-xs text-muted-foreground">
                   {source && (
                     <label className="mb-3 flex items-start gap-2 text-sm text-foreground">
-                      <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
+                      <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-primary" checked={share} onChange={(e) => setShare(e.target.checked)} />
                       <span className="break-all">{advisor.share} · {source}</span>
                     </label>
                   )}
                   <label className="mb-2 flex items-start gap-2 text-sm text-foreground">
                     <input
                       type="checkbox"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
                       required
                       checked={accepted}
                       onChange={(e) => setAccepted(e.target.checked)}
@@ -338,7 +330,7 @@ export function ContactPage() {
                 </div>
                 <Button
                   type="submit"
-                  className="mt-6 w-full shadow-glow hover:opacity-95"
+                  className="mt-6 w-full"
                   disabled={submitting || !accepted}
                 >
                   {submitting ? (
