@@ -1,4 +1,4 @@
-import { products } from "./portfolio.ts";
+import { demoMap, products } from "./portfolio.ts";
 
 // Rutas públicas indexables (las de router.tsx sin parámetros). Las páginas de
 // error no entran: solo existen como respuesta de la SPA.
@@ -21,7 +21,9 @@ export const staticRoutes = [
  * omiten para no indexar estados de espera.
  */
 export function sitemapPaths(availableDemos: readonly string[]): string[] {
-  const demos = [...new Set(availableDemos)].filter((id) => /^D\d{2}$/.test(id)).sort();
+  const demos = [...new Set(availableDemos)]
+    .filter((id) => Object.prototype.hasOwnProperty.call(demoMap, id))
+    .sort();
   return [
     ...staticRoutes,
     ...products.map((p) => `/solutions/${p.slug}`),

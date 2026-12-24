@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
@@ -14,7 +15,8 @@ function seoFiles(): Plugin {
     generateBundle() {
       const demosDir = fileURLToPath(new URL("./src/demos", import.meta.url));
       const demos = readdirSync(demosDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && /^D\d{2}$/.test(entry.name))
+        // Mismo criterio que src/demos/registry.ts: carpeta Dxx con index.tsx.
+        .filter((entry) => entry.isDirectory() && existsSync(join(demosDir, entry.name, "index.tsx")))
         .map((entry) => entry.name);
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(site.url, demos) });
       this.emitFile({ type: "asset", fileName: "robots.txt", source: robotsTxt(site.url) });
