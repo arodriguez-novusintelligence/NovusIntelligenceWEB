@@ -3,7 +3,7 @@ import type { DemoProps } from "@/types/portfolio";
 import { care as t } from "@/content/scenarios";
 import { Scenario } from "../_shared/Scenario";
 import { useCompletion } from "../_shared/useCompletion";
-import { action, option } from "../_shared/presentation";
+import { action, field, option } from "../_shared/presentation";
 
 export default function D12({ onComplete }: DemoProps) {
   const finish = useCompletion(onComplete);
@@ -47,7 +47,7 @@ export default function D12({ onComplete }: DemoProps) {
       <label className="block">
         {t.label}
         <input
-          className={option + " mt-2 block w-full bg-background"}
+          className={field}
           maxLength={14}
           readOnly={history.length > 0}
           value={code}
@@ -58,7 +58,7 @@ export default function D12({ onComplete }: DemoProps) {
           aria-invalid={invalid}
         />
       </label>
-      {invalid && <p role="alert">{t.unknown}</p>}
+      {invalid && <p role="alert" className="font-medium text-destructive">{t.unknown}</p>}
       <div className="flex flex-wrap gap-2">
         {t.reasons.map((r) => (
           <button

@@ -114,7 +114,7 @@ export default function Commerce({ onComplete }: DemoProps) {
             >
               {t.add}
             </button>
-            <p role="status">
+            <p role="status" className="text-destructive">
               {full ? (product.units ? t.limit : t.sold) : null}
             </p>
           </>
@@ -197,7 +197,10 @@ export default function Commerce({ onComplete }: DemoProps) {
           tabIndex={-1}
           ref={status}
           role="status"
-          className="rounded-xl bg-muted p-4 font-semibold"
+          className={
+            "rounded-xl bg-muted p-4 font-semibold " +
+            (order.stage === "paid" || order.stage === "sent" ? "text-success" : "text-foreground")
+          }
         >
           {t.stages[order.stage]}
         </p>

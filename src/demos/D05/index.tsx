@@ -3,7 +3,7 @@ import type { DemoProps } from "@/types/portfolio";
 import { knowledge as t } from "@/content/scenarios";
 import { Scenario } from "../_shared/Scenario";
 import { useCompletion } from "../_shared/useCompletion";
-import { action, option } from "../_shared/presentation";
+import { action, field, option } from "../_shared/presentation";
 import { sourceFor } from "./model";
 export default function D05({ onComplete }: DemoProps) {
   const finish = useCompletion(onComplete);
@@ -45,7 +45,7 @@ export default function D05({ onComplete }: DemoProps) {
       <label className="block">
         {t.label}
         <input
-          className={option + " mt-2 w-full bg-background"}
+          className={field}
           value={query}
           maxLength={140}
           onChange={(e) => edit(e.target.value)}
