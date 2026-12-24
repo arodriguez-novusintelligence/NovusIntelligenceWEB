@@ -3,21 +3,75 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Tokens semánticos (HSL sin hsl()) — DISEÑO-A.
+   * :root = «Corporativo claro» (día) · .dark = «Tecnológico premium» (noche).
+   * La clase .dark la gestionan el script inline de index.html y src/theme/ThemeProvider.
+   * Los componentes solo usan estos tokens: no codificar colores en JSX.
+   */
   :root {
-    /* Semantic tokens mapped from Lovable oklch intent — product implementation */
-    --background: 264 40% 8%;
-    --foreground: 220 20% 96%;
-    --primary: 220 85% 55%;
-    --primary-foreground: 264 40% 8%;
-    --secondary: 295 70% 55%;
-    --secondary-foreground: 220 20% 96%;
-    --muted: 265 25% 18%;
-    --muted-foreground: 220 15% 65%;
-    --border: 265 20% 22%;
-    --card: 265 30% 12%;
-    --navy-deep: 264 40% 8%;
-    --navy-surface: 265 30% 14%;
-    --navy-elevated: 265 28% 18%;
+    --background: 210 40% 98%; /* #F8FAFC */
+    --foreground: 216 48% 16%; /* #15243B */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 216 48% 16%;
+    --primary: 221 71% 49%; /* #245BD5 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 55% 53%; /* violeta moderado #5B45C9 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 213 36% 95%; /* #EEF2F7 */
+    --muted-foreground: 214 16% 41%; /* #58677A */
+    --accent: 220 100% 96%; /* superficie de acento #EDF3FF */
+    --accent-foreground: 221 71% 40%;
+    --border: 210 29% 89%; /* #DBE3EB */
+    --ring: 221 71% 49%;
+    --success: 142 72% 26%;
+    --destructive: 0 66% 47%;
+    /* Superficies por profundidad (nombres históricos «navy-*», valor según tema) */
+    --navy-deep: 210 40% 96%; /* #F1F5F9 */
+    --navy-surface: 0 0% 100%;
+    --navy-elevated: 215 38% 94%; /* #E9EEF5 */
+    /* Placa fija oscura para el logotipo oficial (fondo negro) en ambos temas */
+    --brand-plate: 218 50% 9%;
+    /* Cabecera */
+    --header-surface: 0 0% 100%;
+    --header-foreground: 216 48% 16%;
+    --header-muted: 225 20% 35%; /* #47506A */
+    --header-muted-bg: 210 30% 93%; /* #E8EDF3 */
+    /* Sombras e iluminación */
+    --shadow-color: 216 48% 16%;
+    --shadow-strength: 0.08;
+    --glow-strength: 0;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 218 50% 9%; /* #0B1321 */
+    --foreground: 224 100% 98%; /* #F4F7FF */
+    --card: 216 44% 12%; /* #111C2C */
+    --card-foreground: 224 100% 98%;
+    --primary: 221 100% 75%; /* #80A8FF */
+    --primary-foreground: 224 63% 12%; /* #0B1530 */
+    --secondary: 248 100% 81%; /* azul-violeta discreto #A99CFF */
+    --secondary-foreground: 224 63% 12%;
+    --muted: 216 37% 16%; /* #1A2638 */
+    --muted-foreground: 218 24% 73%; /* #A9B5CA */
+    --accent: 220 43% 20%; /* #1D2C49 */
+    --accent-foreground: 224 100% 98%;
+    --border: 218 31% 23%; /* #28354C */
+    --ring: 221 100% 75%;
+    --success: 142 69% 58%;
+    --destructive: 0 91% 71%;
+    --navy-deep: 216 56% 7%; /* #08101C */
+    --navy-surface: 216 44% 12%; /* #111C2C */
+    --navy-elevated: 217 41% 16%; /* #18253A */
+    --brand-plate: 218 50% 9%;
+    --header-surface: 218 50% 9%;
+    --header-foreground: 224 100% 98%;
+    --header-muted: 218 24% 73%;
+    --header-muted-bg: 216 37% 16%;
+    --shadow-color: 0 0% 0%;
+    --shadow-strength: 0.45;
+    --glow-strength: 1;
     color-scheme: dark;
   }
 
@@ -41,6 +95,10 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    /* Transición discreta al cambiar de tema (anulada con prefers-reduced-motion) */
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
   }
 
   h1,
@@ -58,108 +116,72 @@
 }
 
 @layer utilities {
+  /* Utilidades históricas: ahora dependen del tema. Claro = sobrio y plano;
+     oscuro = iluminación azul/violeta muy discreta. */
   .text-gradient-brand {
     @apply bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent;
   }
 
+  /* CTA: azul corporativo sólido en claro; azul luminoso en oscuro */
   .bg-gradient-brand {
-    @apply bg-gradient-to-br from-primary to-secondary;
+    background-color: hsl(var(--primary));
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--primary)) 55%,
+      hsl(var(--secondary) / calc(0.6 * var(--glow-strength))) 100%
+    );
   }
 
   .bg-gradient-hero {
     background:
       radial-gradient(
         ellipse 80% 60% at 50% 0%,
-        hsl(var(--secondary) / 0.25),
+        hsl(var(--secondary) / calc(0.1 * var(--glow-strength))),
         transparent 60%
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 20%,
-        hsl(var(--primary) / 0.18),
+        hsl(var(--primary) / calc(0.04 + 0.08 * var(--glow-strength))),
         transparent 70%
       ),
-      linear-gradient(
-        180deg,
-        hsl(var(--navy-deep)) 0%,
-        hsl(var(--background)) 100%
-      );
+      linear-gradient(180deg, hsl(var(--navy-deep)) 0%, hsl(var(--background)) 100%);
   }
 
   .bg-gradient-section {
     background:
       radial-gradient(
         ellipse 60% 50% at 10% 100%,
-        hsl(var(--secondary) / 0.15),
+        hsl(var(--secondary) / calc(0.08 * var(--glow-strength))),
         transparent 60%
       ),
       radial-gradient(
         ellipse 60% 50% at 90% 0%,
-        hsl(var(--primary) / 0.12),
+        hsl(var(--primary) / calc(0.03 + 0.07 * var(--glow-strength))),
         transparent 70%
       ),
-      linear-gradient(
-        180deg,
-        hsl(var(--background)) 0%,
-        hsl(var(--navy-deep)) 100%
-      );
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--navy-deep)) 100%);
   }
 
   .bg-gradient-card {
     background: linear-gradient(
       145deg,
       hsl(var(--navy-surface) / 0.95),
-      hsl(var(--navy-deep) / 0.98)
+      hsl(var(--card) / 0.98)
     );
   }
 
   .grid-bg {
-    background-image: linear-gradient(
-        hsl(var(--border) / 0.35) 1px,
-        transparent 1px
-      ),
+    background-image: linear-gradient(hsl(var(--border) / 0.35) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--border) / 0.35) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
-  .shadow-glow {
-    box-shadow: 0 0 60px -10px hsl(var(--secondary) / 0.45);
-  }
-
-  .shadow-card {
-    box-shadow: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
-  }
-
-  .shadow-elevated {
-    box-shadow:
-      0 20px 50px -20px hsl(var(--background) / 0.8),
-      0 0 0 1px hsl(var(--foreground) / 0.05);
-  }
+  /* shadow-glow / shadow-card / shadow-elevated: definidas en tailwind.config.js (boxShadow) */
 
   .glow-ring {
     box-shadow:
       0 0 0 1px hsl(var(--primary) / 0.3),
-      0 0 40px -8px hsl(var(--secondary) / 0.5);
-  }
-
-  /* Light contact section — overrides semantic tokens locally */
-  .contact-light {
-    --background: 220 20% 98%;
-    --foreground: 264 40% 12%;
-    --card: 0 0% 100%;
-    --primary: 220 85% 55%;
-    --primary-foreground: 264 40% 12%;
-    --secondary: 295 70% 55%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 245 15% 92%;
-    --muted-foreground: 260 10% 40%;
-    --border: 264 40% 12% / 0.12;
-    color: hsl(var(--foreground));
-  }
-
-  .bg-gradient-light-radial {
-    background-image:
-      radial-gradient(ellipse 80% 60% at 20% 0%, hsl(220 85% 55% / 0.15), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 100%, hsl(295 70% 55% / 0.12), transparent 70%),
-      linear-gradient(180deg, hsl(220 20% 98%) 0%, hsl(245 15% 94%) 100%);
+      0 0 40px -8px hsl(var(--primary) / calc(0.3 * var(--glow-strength)));
   }
 }

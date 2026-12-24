@@ -212,7 +212,7 @@ export function ContactPage() {
                       className="bg-navy-surface/50"
                     />
                     {errors.name && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs text-destructive" role="alert">
                         {errors.name}
                       </p>
                     )}
@@ -246,7 +246,7 @@ export function ContactPage() {
                       className="bg-navy-surface/50"
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs text-destructive" role="alert">
                         {errors.email}
                       </p>
                     )}
@@ -304,7 +304,7 @@ export function ContactPage() {
                       className="bg-navy-surface/50"
                     />
                     {errors.message && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs text-destructive" role="alert">
                         {errors.message}
                       </p>
                     )}

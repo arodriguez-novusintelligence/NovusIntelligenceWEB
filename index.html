@@ -4,6 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/assets/novus/logo.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Tema antes del primer pintado (evita parpadeo). Replica src/theme/themeCore.ts:
+         clave "novus-theme"; auto = claro de 07:00 a 18:59 (hora local), oscuro el resto. -->
+    <script>
+      (function () {
+        var d = document.documentElement, p = "auto", t;
+        try { p = localStorage.getItem("novus-theme") || "auto"; } catch (e) {}
+        if (p !== "light" && p !== "dark") { p = "auto"; }
+        t = p;
+        if (p === "auto") {
+          var n = new Date(), m = n.getHours() * 60 + n.getMinutes();
+          t = m >= 420 && m < 1140 ? "light" : "dark";
+        }
+        if (t === "dark") { d.classList.add("dark"); }
+        d.setAttribute("data-theme", t);
+        d.setAttribute("data-theme-preference", p);
+        d.style.colorScheme = t;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
