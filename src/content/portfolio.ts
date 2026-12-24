@@ -389,7 +389,7 @@ export const productMap = {
       "Seguimiento de cotizaciones",
       "Reactivación de clientes",
     ],
-    demoCta: "Probar la demo de diagnóstico comercial",
+    demoCta: "Simular la calificación de un contacto",
     seo: {
       title: "NOVUS Sales Agent AI — Captación y calificación de leads con IA",
       description:
@@ -651,7 +651,7 @@ export const productMap = {
       "Diagnóstico inicial en el sitio web",
       "Preparación de propuestas",
     ],
-    demoCta: "Probar la demo de diagnóstico comercial",
+    demoCta: "Probar el diagnóstico de preventa",
     seo: {
       title: "NOVUS AI Sales Center — Preventa asistida con IA",
       description:
@@ -685,7 +685,7 @@ export const demoMap = {
   D08: demo("D08", "Estudio creativo", "Prepara un guion y una secuencia de escenas para tu audiencia."),
   D09: demo("D09", "Oportunidades", "Filtra convocatorias y guarda las que cumplan tus requisitos."),
   D10: demo("D10", "Observabilidad", "Simula una incidencia y comprueba la recuperación del servicio."),
-  D11: demo("D11", "Diagnóstico comercial", "Describe tu necesidad y explora soluciones relacionadas."),
+  D11: demo("D11", "Diagnóstico comercial", "Responde cinco preguntas, compara hasta tres soluciones y simula una cita con el equipo comercial."),
   D12: demo("D12", "Atención al cliente", "Registra una solicitud ficticia y consulta su estado."),
   D13: demo("D13", "Laboratorio de API", "Edita una entrada de ejemplo y revisa la respuesta JSON."),
 } satisfies Record<DemoId, Demo>;
