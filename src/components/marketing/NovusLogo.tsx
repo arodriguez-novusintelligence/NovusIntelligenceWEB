@@ -1,6 +1,8 @@
 import { cn } from "@/utils/cn";
 
-const LOGO_URL = "/assets/novus/logo.jpeg";
+// Variante de 192 px (≈40 KB): cubre hasta 96 px en pantallas 2x. El original
+// (logo.jpeg, ≈1 MB) se conserva como recurso de marca.
+const LOGO_URL = "/assets/novus/logo-192.png";
 
 interface NovusLogoProps {
   className?: string;
