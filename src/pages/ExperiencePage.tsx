@@ -246,7 +246,7 @@ export function ExperiencePage() {
   if (!Object.prototype.hasOwnProperty.call(demoMap, demoId)) {
     return (
       <>
-        <PageMetaTags title={`${t.notFoundTitle} — Novus`} description={t.notFoundText} />
+        <PageMetaTags noIndex title={`${t.notFoundTitle} — Novus`} description={t.notFoundText} />
         <section className="py-32 text-center">
           <h1 className="font-display text-4xl font-bold text-foreground">{t.notFoundTitle}</h1>
           <p className="mt-4 text-muted-foreground">{t.notFoundText}</p>

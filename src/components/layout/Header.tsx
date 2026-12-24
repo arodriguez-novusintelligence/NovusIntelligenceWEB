@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
@@ -8,12 +8,21 @@ import { cn } from "@/utils/cn";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
 export function Header() {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-header-surface shadow-sm backdrop-blur-xl">
+    <header
+      onKeyDown={(event) => {
+        if (mobileOpen && event.key === "Escape") {
+          setMobileOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-border/60 bg-header-surface shadow-sm backdrop-blur-xl"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center" aria-label="Inicio Novus" onClick={() => setMobileOpen(false)}>
+        <Link to="/" className="flex items-center" aria-label="Novus Intelligence — Inicio" onClick={() => setMobileOpen(false)}>
           <span className="dark rounded-lg bg-brand-plate p-1.5">
             <NovusLogo size={36} />
           </span>
@@ -58,6 +67,7 @@ export function Header() {
           className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-header-foreground lg:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          ref={toggle}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

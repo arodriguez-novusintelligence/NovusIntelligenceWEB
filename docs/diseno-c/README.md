@@ -28,11 +28,10 @@ npm ci
 npm run lint
 npm test
 npm run build
-npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.66.1
 npm run preview -- --host 127.0.0.1 --port 49139 --strictPort
 ```
 
-En otra terminal, ejecutar `node qa/tema-demos.mjs`. Añadir `--capturas` para regenerar los JPEG. La prueba de navegador es independiente de las 29 pruebas de Node. Solo permite peticiones GET al servidor local y usa datos simulados. Las imágenes recortan el componente y ocultan las superposiciones fijas durante la captura.
+En otra terminal, ejecutar `npm run qa:tema`. Con `npm run qa:tema -- --capturas` los JPEG se guardan en la carpeta temporal indicada por consola. Para cambiar el puerto usa `QA_PORT`. La prueba de navegador es independiente de las pruebas de Node. Ver también [P7](../qa-p7.md). Solo permite peticiones GET al servidor local y usa datos simulados. Las imágenes recortan el componente y ocultan las superposiciones fijas durante la captura.
 
 ## Comprobaciones
 

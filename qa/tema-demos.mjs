@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const origin = "http://127.0.0.1:49139";
+const origin = new URL(`http://127.0.0.1:${process.env.QA_PORT || 49139}`).origin;
 const browser = await chromium.launch({ channel: "chrome" });
 const errors = [];
 const capture = process.argv.includes("--capturas");
+
+const output = capture ? await mkdtemp(join(tmpdir(), "novus-tema-")) : null;
+if (output) console.log(output);
 
 async function open(width, timezoneId = "Europe/Madrid") {
   const context = await browser.newContext({
@@ -83,6 +89,33 @@ async function preserve(page, root, control, change, next) {
   assert.deepEqual(await snapshot(root), before);
 }
 
+async function timerCleanup() {
+  const page = await open(1440);
+  await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
+  await page.addInitScript(() => {
+    const schedule = window.setTimeout;
+    const cancel = window.clearTimeout;
+    const timers = new Set();
+    window.longTimers = () => timers.size;
+    window.setTimeout = (fn, delay, ...args) => {
+      const id = schedule(fn, delay, ...args);
+      if (delay > 3600000) timers.add(id);
+      return id;
+    };
+    window.clearTimeout = id => {
+      timers.delete(id);
+      cancel(id);
+    };
+  });
+  await load(page, "D02");
+  await page.waitForFunction(() => window.longTimers() === 1);
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  assert.equal(await page.evaluate(() => window.longTimers()), 1);
+  await page.getByRole("radio", { name: "Oscuro", exact: true }).click();
+  await page.waitForFunction(() => window.longTimers() === 0);
+  await page.context().close();
+}
+
 async function clockTransition() {
   const page = await open(1440);
   await page.clock.install({ time: new Date("2026-01-15T05:58:00Z") });
@@ -124,6 +157,7 @@ async function interact(id, root) {
       await root.locator("select").first().selectOption({ index: 1 });
       await buttons.first().click();
       return root.locator("select").first();
+    case "D11":
     case "D10": await buttons.first().click(); break;
     case "D12": await buttons.nth(1).click(); await root.locator("button.bg-primary").first().click(); break;
     case "D13": await buttons.last().click(); return root.locator("textarea");
@@ -139,7 +173,7 @@ async function extra(page, root, name, mode) {
   if (!capture) return;
   await painted(page);
   await root.screenshot({
-    path: `docs/diseno-c/${name}-${page.viewportSize().width}-${mode}.jpg`,
+    path: `${output}/${name}-${page.viewportSize().width}-${mode}.jpg`,
     quality: 85,
     style: "header, button.fixed { opacity: 0 !important }",
   });
@@ -152,7 +186,7 @@ async function matrix(width) {
   const set = value => peer.evaluate(v => localStorage.setItem("novus-theme", v), value);
   await set("light");
   await page.bringToFront();
-  for (const id of ["D01","D02","D03","D04","D05","D06","D07","D09","D10","D12","D13"]) {
+  for (const id of ["D01","D02","D03","D04","D05","D06","D07","D09","D10","D11","D12","D13"]) {
     await load(page, id);
     const root = page.locator("main div:has(> section > h2)").first();
     const demo = id === "D02" ? root.locator("..") : root;
@@ -164,7 +198,7 @@ async function matrix(width) {
         await page.evaluate(() => window.scrollTo(0, 0));
         const box = await demo.boundingBox();
         await page.screenshot({
-          path: `docs/diseno-c/${id}-${width}-${mode}.jpg`, quality: 85,
+          path: `${output}/${id}-${width}-${mode}.jpg`, quality: 85,
           fullPage: true, clip: { x: 0, y: box.y - 8, width, height: box.height + 16 },
           style: "header, button.fixed, .sticky { opacity: 0 !important }",
         });
@@ -225,6 +259,7 @@ async function blockedStorage() {
 try {
   await hours("Europe/Madrid", "+01:00");
   await hours("America/Bogota", "-05:00");
+  await timerCleanup();
   await clockTransition();
   await blockedStorage();
   for (const width of [390, 1440]) await matrix(width);

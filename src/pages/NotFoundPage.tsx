@@ -6,6 +6,7 @@ export function NotFoundPage() {
   return (
     <>
       <PageMetaTags
+        noIndex
         title="Página no encontrada — Novus Intelligence Solutions"
         description="La página solicitada no existe."
       />

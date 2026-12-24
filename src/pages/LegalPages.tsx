@@ -45,7 +45,7 @@ export function PrivacyPage() {
       <h2 className="pt-2 font-display text-lg font-bold text-foreground">Contacto</h2>
       <p>
         Para ejercer derechos sobre tus datos, escribe a{" "}
-        <a href={`mailto:${site.email}`} className="break-all text-primary underline-offset-2 hover:underline">
+        <a href={`mailto:${site.email}`} className="break-all text-primary underline underline-offset-2">
           {site.email}
         </a>
         .
