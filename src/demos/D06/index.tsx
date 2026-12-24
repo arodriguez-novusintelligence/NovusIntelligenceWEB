@@ -3,7 +3,7 @@ import type { DemoProps } from "@/types/portfolio";
 import { processText as t } from "@/content/scenarios";
 import { Scenario } from "../_shared/Scenario";
 import { useCompletion } from "../_shared/useCompletion";
-import { action, option, row } from "../_shared/presentation";
+import { action, field, option, row } from "../_shared/presentation";
 import { advance, type Step } from "./model";
 export default function D06({ onComplete }: DemoProps) {
   const finish = useCompletion(onComplete);
@@ -39,7 +39,7 @@ export default function D06({ onComplete }: DemoProps) {
         {t.label}
         <input
           inputMode="numeric"
-          className={option + " mt-2 block w-full bg-background"}
+          className={field}
           maxLength={3}
           value={quantity}
           aria-invalid={invalid}
@@ -47,7 +47,7 @@ export default function D06({ onComplete }: DemoProps) {
           onChange={(e) => setQuantity(e.target.value)}
         />
       </label>
-      {invalid && <p role="alert">{t.error}</p>}
+      {invalid && <p role="alert" className="font-medium text-destructive">{t.error}</p>}
       <div className={row}>
         {invalid || step === 6 ? (
           <button

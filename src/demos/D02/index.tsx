@@ -18,7 +18,7 @@ import {
   row,
   option,
   action,
-  focus,
+  field,
 } from "../_shared/presentation";
 
 export default function Invoice({ onComplete }: DemoProps) {
@@ -110,10 +110,7 @@ export default function Invoice({ onComplete }: DemoProps) {
             {t.input}
             <input
               inputMode="numeric"
-              className={
-                "mt-2 block w-full rounded-xl border border-foreground bg-background p-3 " +
-                focus
-              }
+              className={field}
               readOnly={stage !== "review" || duplicate}
               aria-invalid={last === "invalid"}
               maxLength={10}
@@ -157,7 +154,12 @@ export default function Invoice({ onComplete }: DemoProps) {
             tabIndex={-1}
             ref={status}
             role="status"
-            className="rounded-xl bg-muted p-3 font-semibold"
+            className={
+              "rounded-xl bg-muted p-3 font-semibold " +
+              (last === "invalid" || last === "duplicate"
+                ? "text-destructive"
+                : stage === "review" ? "text-foreground" : "text-success")
+            }
           >
             {t.entries[last]}
           </p>

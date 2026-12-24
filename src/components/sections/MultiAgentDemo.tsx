@@ -74,11 +74,11 @@ const TIMELINE = [
 function toneStyles(tone: DemoNode["tone"]) {
   switch (tone) {
     case "primary":
-      return { ring: "ring-primary/50", bg: "bg-primary/15", icon: "text-primary" };
+      return { ring: "ring-primary", bg: "bg-accent", icon: "text-primary" };
     case "secondary":
-      return { ring: "ring-secondary/50", bg: "bg-secondary/15", icon: "text-secondary" };
+      return { ring: "ring-secondary", bg: "bg-card", icon: "text-secondary" };
     default:
-      return { ring: "ring-border", bg: "bg-muted/40", icon: "text-muted-foreground" };
+      return { ring: "ring-muted-foreground", bg: "bg-muted", icon: "text-muted-foreground" };
   }
 }
 
@@ -97,12 +97,16 @@ export function MultiAgentDemo() {
   const [playing, setPlaying] = useState(!reducedMotion);
 
   useEffect(() => {
-    if (!playing || reducedMotion) return;
+    if (!playing) return;
     const id = window.setInterval(() => {
       setStep((s) => (s + 1) % TIMELINE.length);
     }, 1800);
     return () => window.clearInterval(id);
-  }, [playing, reducedMotion]);
+  }, [playing]);
+
+  useEffect(() => {
+    if (reducedMotion) setPlaying(false);
+  }, [reducedMotion]);
 
   const activeEdgeIdx = TIMELINE[step].edge;
   const activeEdge = DEMO_EDGES[activeEdgeIdx];
@@ -132,14 +136,14 @@ export function MultiAgentDemo() {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="rounded-full border border-border/60 bg-background/60 px-4 py-2 text-xs font-semibold uppercase tracking-widest transition hover:border-primary/60 hover:text-primary"
+              className="rounded-full border border-muted-foreground bg-background focus-visible:outline-ring focus-visible:outline-offset-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest transition hover:border-primary/60 hover:text-primary"
             >
               {playing ? "Pausar" : "Reproducir"}
             </button>
             <button
               type="button"
               onClick={() => setStep((s) => (s + 1) % TIMELINE.length)}
-              className="rounded-full border border-border/60 bg-background/60 px-4 py-2 text-xs font-semibold uppercase tracking-widest transition hover:border-primary/60 hover:text-primary"
+              className="rounded-full border border-muted-foreground bg-background focus-visible:outline-ring focus-visible:outline-offset-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest transition hover:border-primary/60 hover:text-primary"
             >
               Paso ▸
             </button>
@@ -149,17 +153,17 @@ export function MultiAgentDemo() {
         <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-card p-4 shadow-elevated sm:p-6">
           <div className="absolute inset-0 grid-bg opacity-30" aria-hidden />
 
-          <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
+          <div className="relative grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:block lg:aspect-video">
             <svg
               viewBox="0 0 100 100"
-              className="absolute inset-0 h-full w-full"
+              className="absolute inset-0 hidden h-full w-full lg:block"
               aria-hidden
-              preserveAspectRatio="xMidYMid meet"
+              preserveAspectRatio="none"
             >
               <defs>
-                <linearGradient id="edge-active" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="hsl(220 85% 55%)" />
-                  <stop offset="100%" stopColor="hsl(295 70% 55%)" />
+                <linearGradient id="edge-active" gradientUnits="userSpaceOnUse" x1="0" x2="100">
+                  <stop offset="0%" stopColor="hsl(var(--primary))" />
+                  <stop offset="100%" stopColor="hsl(var(--secondary))" />
                 </linearGradient>
               </defs>
 
@@ -172,12 +176,11 @@ export function MultiAgentDemo() {
                     <path
                       d={edgePath(from, to)}
                       fill="none"
-                      stroke={isActive ? "url(#edge-active)" : "hsl(265 20% 30%)"}
+                      stroke={isActive ? "url(#edge-active)" : "hsl(var(--muted-foreground))"}
                       strokeWidth={isActive ? 0.6 : 0.35}
-                      strokeOpacity={isActive ? 1 : 0.5}
                     />
-                    {!reducedMotion && isActive && (
-                      <circle r="0.8" fill="hsl(220 85% 65%)">
+                    {playing && !reducedMotion && isActive && (
+                      <circle r="0.8" fill="hsl(var(--primary))">
                         <animateMotion dur="1.8s" repeatCount="indefinite" path={edgePath(from, to)} />
                       </circle>
                     )}
@@ -193,21 +196,21 @@ export function MultiAgentDemo() {
               return (
                 <div
                   key={node.id}
-                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                  className="lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2"
                   style={{ left: `${node.x}%`, top: `${node.y}%` }}
                 >
                   <div
                     className={cn(
-                      "flex w-24 flex-col items-center rounded-xl border p-2 text-center transition sm:w-28",
+                      "flex h-full flex-col items-center rounded-xl border border-border p-2 text-center transition lg:w-28",
                       styles.bg,
-                      isActive ? cn("ring-2", styles.ring, "scale-105") : "opacity-80",
+                      isActive ? cn("ring-2", styles.ring, "scale-105") : "scale-100",
                     )}
                   >
                     <Icon className={cn("h-4 w-4 sm:h-5 sm:w-5", styles.icon)} />
-                    <span className="mt-1 text-[10px] font-semibold leading-tight sm:text-xs">
+                    <span className="mt-1 text-xs font-semibold leading-tight">
                       {node.label}
                     </span>
-                    <span className="hidden text-[9px] text-muted-foreground sm:block">{node.sub}</span>
+                    <span className="hidden text-[11px] text-muted-foreground sm:block">{node.sub}</span>
                   </div>
                 </div>
               );
@@ -221,10 +224,11 @@ export function MultiAgentDemo() {
                   key={idx}
                   type="button"
                   onClick={() => setStep(idx)}
+                  aria-pressed={idx === step}
                   aria-label={`Paso ${idx + 1}`}
                   className={cn(
-                    "h-1.5 flex-1 rounded-full transition",
-                    idx === step ? "bg-primary" : "bg-border/60 hover:bg-primary/40",
+                    "h-6 flex-1 rounded-full border-y-[9px] border-transparent bg-clip-padding transition focus-visible:outline-ring",
+                    idx === step ? "bg-primary" : "bg-muted-foreground hover:bg-secondary",
                   )}
                 />
               ))}

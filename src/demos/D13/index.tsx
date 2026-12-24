@@ -3,7 +3,7 @@ import type { DemoProps } from "@/types/portfolio";
 import { apiText as t } from "@/content/scenarios";
 import { Scenario } from "../_shared/Scenario";
 import { useCompletion } from "../_shared/useCompletion";
-import { action, option, focus } from "../_shared/presentation";
+import { action, option, field } from "../_shared/presentation";
 import { classify, limit } from "./model";
 export default function D13({ onComplete }: DemoProps) {
   const finish = useCompletion(onComplete);
@@ -29,7 +29,12 @@ export default function D13({ onComplete }: DemoProps) {
               <p>
                 {t.latency} · {response.ms} ms
               </p>
-              <pre className="whitespace-pre-wrap break-all rounded-xl bg-muted p-4">
+              <pre
+                className={
+                  "whitespace-pre-wrap break-all rounded-xl bg-muted p-4 " +
+                  (response.json.status === 200 ? "text-success" : "text-destructive")
+                }
+              >
                 {JSON.stringify(response.json, null, 2)}
               </pre>
             </>
@@ -48,10 +53,7 @@ export default function D13({ onComplete }: DemoProps) {
           maxLength={300}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className={
-            "mt-2 block w-full rounded-xl border border-foreground bg-background p-3 font-mono " +
-            focus
-          }
+          className={field + " font-mono"}
         />
       </label>
       <div className="flex flex-wrap gap-2">
