@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { heroScenarios, heroSteps } from "../src/content/home.ts";
+import { heroScenarios, heroShopPick, heroSteps } from "../src/content/home.ts";
+import { shop } from "../src/content/commerceDemo.ts";
 import { demoMap, demoPath, productMap } from "../src/content/portfolio.ts";
 import { amount, initialReview } from "../src/demos/D02/model.ts";
 import { stock } from "../src/demos/D01/model.ts";
@@ -21,9 +22,14 @@ test("el hero enlaza tres escenarios a demos reales y destacadas", () => {
 test("la vista previa usa los datos de los modelos de demo", () => {
   // Factura: la extracción inicial difiere del total y la revisión lo corrige.
   assert.notEqual(Number(initialReview().value), amount);
-  // Tienda: el producto mostrado (índice 3) existe y tiene stock.
-  assert.equal(stock[3].item, "Tenis urbanos");
-  assert.ok(stock[3].units > 0);
+  // Tienda: la variante se elige por producto y talla, tiene stock, y la
+  // recomendación corresponde a su categoría.
+  const variant = stock.find((v) => v.item === heroShopPick.item && v.size === heroShopPick.size);
+  assert.ok(variant && variant.units > 0);
+  const category = shop.categories.indexOf(heroShopPick.category);
+  assert.ok(category >= 0);
+  assert.equal(shop.recommend.length, shop.categories.length);
+  assert.match(shop.recommend[category], /tenis/i);
   // Creadores: el nicho y la idea mostrados existen.
   assert.ok(niches.moda.ideas[0].title);
 });
