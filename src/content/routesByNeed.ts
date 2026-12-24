@@ -1,3 +1,4 @@
+import { demoPath, productMap } from "./portfolio.ts";
 import type { ProductId } from "../types/portfolio";
 export const guide = {
   title: "¿Qué necesitas resolver hoy?",
@@ -51,41 +52,8 @@ export const routes = [
   string,
   readonly ProductId[],
 ])[];
-export const studio = {
-  title: "Diseña un vídeo de 15 segundos",
-  result: "Guion de ejemplo",
-  prepare: "Preparar guion",
-  empty: "Elige una campaña y un formato para ver las tres escenas.",
-  formats: ["Producto en primer plano", "Presentador virtual"],
-  times: ["0–3 s", "3–11 s", "11–15 s"],
-  campaigns: [
-    {
-      name: "Lanzar un café",
-      lines: [
-        "¿Te gusta el café con notas de cacao?",
-        "Conoce nuestro nuevo tueste medio y descubre cómo prepararlo en casa.",
-        "Pide una muestra en la tienda.",
-      ],
-      visuals: [
-        "Granos recién tostados",
-        "Preparación con filtro",
-        "Empaque y tienda",
-      ],
-    },
-    {
-      name: "Llenar un taller",
-      lines: [
-        "¿Tu primera pieza de cerámica?",
-        "Este sábado aprenderás a modelar un cuenco paso a paso. Incluimos los materiales.",
-        "Reserva tu lugar en el taller.",
-      ],
-      visuals: [
-        "Cuenco terminado",
-        "Manos trabajando la arcilla",
-        "Fecha y formulario",
-      ],
-    },
-  ],
-  avatar: "Presentador virtual junto a la imagen",
-  note: "Borrador para revisar antes de producir o publicar.",
-};
+
+export function needPath(id: ProductId) {
+  const product = productMap[id];
+  return product.demoId === "D08" ? `/solutions/${product.slug}` : demoPath(id);
+}

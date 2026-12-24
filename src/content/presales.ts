@@ -30,7 +30,7 @@ export function proposals(answers: number[]) {
         detail: "/solutions/" + product.slug,
         // Evita reiniciar el diagnóstico o lanzar el estudio reservado al piloto.
         demo:
-          product.demoId === "D11"
+          product.demoId === "D11" || product.demoId === "D08"
             ? null
             : demoPath(id),
       };

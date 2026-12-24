@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { routes, guide as t } from "@/content/routesByNeed";
-import { demoPath, productMap } from "@/content/portfolio";
+import { needPath, routes, guide as t } from "@/content/routesByNeed";
+import { productMap } from "@/content/portfolio";
 export function Needs() {
   const [active, set] = useState(0);
   const [, example, [id, ...others]] = routes[active];
@@ -33,7 +33,7 @@ export function Needs() {
             <p className="my-5 max-w-lg text-lg">{example}</p>
             <Link
               className="inline-block rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
-              to={demoPath(id)}
+              to={needPath(id)}
             >
               {t.demo} →
             </Link>
@@ -45,7 +45,7 @@ export function Needs() {
                 <Link
                   className="underline underline-offset-4"
                   key={key}
-                  to={demoPath(key)}
+                  to={needPath(key)}
                 >
                   {productMap[key].name}
                 </Link>
