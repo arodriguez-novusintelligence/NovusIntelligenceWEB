@@ -1,4 +1,4 @@
-import { demoMap, products } from "./portfolio.ts";
+import { demoMap, legacySlugMap, products } from "./portfolio.ts";
 
 // Rutas públicas indexables (las de router.tsx sin parámetros). Las páginas de
 // error no entran: solo existen como respuesta de la SPA.
@@ -46,4 +46,23 @@ export function sitemapXml(siteUrl: string, availableDemos: readonly string[]): 
 // lo que el mismo robots.txt sirve para ambos entornos.
 export function robotsTxt(siteUrl: string): string {
   return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl.replace(/\/+$/, "")}/sitemap.xml\n`;
+}
+
+/**
+ * Rutas que la SPA resuelve con contenido (HTTP 200): las del sitemap con todas
+ * las demos del catálogo (D08 muestra su estado de espera) y los alias heredados
+ * de /solutions que redirigen en el cliente. Cualquier otra ruta responde 404
+ * desde CloudFront. Cada una se publica como <ruta>/index.html.
+ */
+export function spaRoutes(): string[] {
+  return [
+    ...sitemapPaths(Object.keys(demoMap)),
+    ...Object.keys(legacySlugMap).map((slug) => `/solutions/${slug}`),
+  ];
+}
+
+/** Clave del objeto en S3 que sirve una ruta (la función de CloudFront usa la misma regla). */
+export function routeObjectKey(path: string): string {
+  const clean = path.replace(/\/+$/, "");
+  return clean === "" ? "index.html" : `${clean.slice(1)}/index.html`;
 }
