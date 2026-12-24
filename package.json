@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "qa:tema": "node qa/tema-demos.mjs",
     "qa:p7": "node qa/p7.mjs"
   },

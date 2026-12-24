@@ -10,7 +10,7 @@ test("D11 espera el diagnóstico completo y adapta la primera propuesta al canal
   assert.equal(proposals([0, 1, 1, 0, 0])[0].product.id, "customer-care-ai");
 });
 
-test("D11 conserva el origen en P2 y P4 y solo ofrece ficha para D08 y D11", () => {
+test("D11 conserva el origen en P2 y P4 y solo ofrece ficha para D11", () => {
   const destinations = new Set();
   for (const goal of questions[0].options.keys()) {
     const results = proposals([goal, 0, 0, 0, 0]);
@@ -21,7 +21,7 @@ test("D11 conserva el origen en P2 y P4 y solo ofrece ficha para D08 y D11", () 
         resolveProductId(detail.split("/solutions/")[1]),
         product.id,
       );
-      if (["D08", "D11"].includes(product.demoId)) {
+      if (["D11"].includes(product.demoId)) {
         assert.equal(demo, null);
       } else {
         assert.equal(demo, `/experience/${product.demoId}?from=${product.id}`);
@@ -39,10 +39,21 @@ test("D11 conserva el origen en P2 y P4 y solo ofrece ficha para D08 y D11", () 
       "D05",
       "D06",
       "D07",
+      "D08",
       "D09",
       "D10",
       "D12",
       "D13",
     ]),
+  );
+});
+
+import { routes } from "../src/content/routesByNeed.ts";
+import { products } from "../src/content/portfolio.ts";
+test("Seis recorridos cubren el catálogo completo", () => {
+  assert.equal(routes.length, 6);
+  assert.deepEqual(
+    routes.flatMap((r) => r[2]).sort(),
+    products.map((p) => p.id).sort(),
   );
 });
