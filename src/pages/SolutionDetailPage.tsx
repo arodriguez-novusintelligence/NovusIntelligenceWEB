@@ -21,7 +21,7 @@ export function SolutionDetailPage() {
   if (!productId) {
     return (
       <>
-        <PageMetaTags title="Solución no encontrada — Novus" description="La solución solicitada no existe." />
+        <PageMetaTags noIndex title="Solución no encontrada — Novus" description="La solución solicitada no existe." />
         <section className="py-32 text-center">
           <h1 className="font-display text-4xl font-bold">Solución no encontrada</h1>
           <p className="mt-4 text-muted-foreground">El enlace &quot;{slug}&quot; no corresponde a ninguna solución.</p>

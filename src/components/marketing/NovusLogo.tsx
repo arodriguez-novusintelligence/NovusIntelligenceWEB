@@ -22,7 +22,7 @@ export function NovusLogo({ className, withWordmark = true, size = 36 }: NovusLo
       {withWordmark && (
         <span className="flex flex-col leading-none">
           <span className="font-display text-base font-bold tracking-tight text-foreground">
-            NOVUS
+            NOVUS{" "}
           </span>
           <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-gradient-brand">
             Intelligence

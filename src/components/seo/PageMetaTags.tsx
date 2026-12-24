@@ -1,8 +1,10 @@
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { meta, site } from "@/content/site";
 import type { PageMeta } from "@/types";
 
 interface PageMetaTagsProps extends PageMeta {
+  noIndex?: boolean;
   ogImage?: string;
 }
 
@@ -12,11 +14,15 @@ function resolveOgImage(path: string): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export function PageMetaTags({ title, description, ogImage = meta.ogImage }: PageMetaTagsProps) {
+export function PageMetaTags({ title, description, noIndex, ogImage = meta.ogImage }: PageMetaTagsProps) {
+  const { pathname } = useLocation();
+  const canonical = site.url + (pathname.replace(/\/+$/, "") || "/");
   const absoluteOgImage = resolveOgImage(ogImage);
 
   return (
     <Helmet>
+      {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+      {!noIndex && <meta property="og:url" content={canonical} />}
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta property="og:title" content={title} />
