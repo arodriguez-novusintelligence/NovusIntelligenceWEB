@@ -1,3 +1,4 @@
+import { Needs } from "@/components/sections/Needs";
 import { PageMetaTags } from "@/components/seo/PageMetaTags";
 import { Hero } from "@/components/sections/Hero";
 import { SolutionsGrid } from "@/components/sections/SolutionsGrid";
@@ -15,6 +16,7 @@ export function LandingPage() {
     <>
       <PageMetaTags title={meta.defaultTitle} description={meta.defaultDescription} />
       <Hero />
+      <Needs />
       <SolutionsGrid />
       <FeaturedDemos />
       <Methodology />
